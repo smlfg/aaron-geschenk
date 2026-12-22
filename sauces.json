@@ -1,0 +1,83 @@
+[
+  {
+    "iso": "MEX",
+    "land": "Mexiko",
+    "name": "Chipotle",
+    "scoville": "1.000–2.000 SHU",
+    "herstellung": "Rote Jalapeños, getrocknet und geröstet; mit Tomaten, Zwiebeln und Knoblauch püriert.",
+    "verwendung": "Burritos, Tacos, Quesadillas, Dip zu Chips – der Allzweck unter den scharfen Saucen.",
+    "bild": null
+  },
+  {
+    "iso": "MEX",
+    "land": "Mexiko",
+    "name": "Salsa Verde",
+    "scoville": "500–1.000 SHU",
+    "herstellung": "Grüne Tomaten, Kreuzkümmel, Knoblauch und Zitronensaft zu einer frischen Salsa püriert.",
+    "verwendung": "Tacos, Enchiladas, als Dip zu Maischips oder auf Grillgemüse.",
+    "bild": null
+  },
+  {
+    "iso": "MEX",
+    "land": "Mexiko",
+    "name": "PLATZHALTER – weitere mexikanische Soße",
+    "scoville": "PLATZHALTER",
+    "herstellung": "PLATZHALTER: Herstellung dieser Soße eintragen.",
+    "verwendung": "PLATZHALTER: Verwendung bzw. Pairing eintragen.",
+    "bild": null
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "Buffalo Wing Sauce",
+    "scoville": "500–1.000 SHU",
+    "herstellung": "Cayenne, Essig, Butter und Frank's RedHot; mit Frischkäse oder Buttermilch cremig.",
+    "verwendung": "Chicken Wings, Chicken Sandwich, Pommes, Käsebrot.",
+    "bild": null
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "Louisiana Hot Sauce",
+    "scoville": "1.000–3.000 SHU",
+    "herstellung": "Cayenne-Pfeffer, Knoblauch, Zwiebeln und Essig, lang gekocht und oft in Flaschen gereift.",
+    "verwendung": "Meeresfrüchte, Gumbo, Brunch-Eier, als Dip für alles.",
+    "bild": null
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "PLATZHALTER – weitere amerikanische Soße",
+    "scoville": "PLATZHALTER",
+    "herstellung": "PLATZHALTER: Herstellung dieser Soße eintragen.",
+    "verwendung": "PLATZHALTER: Verwendung bzw. Pairing eintragen.",
+    "bild": null
+  },
+  {
+    "iso": "THA",
+    "land": "Thailand",
+    "name": "Sriracha",
+    "scoville": "2.000–5.000 SHU",
+    "herstellung": "Chilis, Essig, Zucker, Knoblauch und Sojasauce; Fermentation in Fässern aus Holz.",
+    "verwendung": "Nudeln, Pho, Pizza, Burger, als Grundnote in Saucen und Marinaden.",
+    "bild": null
+  },
+  {
+    "iso": "THA",
+    "land": "Thailand",
+    "name": "Nam Prik Pao",
+    "scoville": "1.000–3.000 SHU",
+    "herstellung": "Getrocknete Chilies mit Tamarinde, Erdnüssen, Zwiebeln, Knoblauch, Fischsauce und Palmzucker.",
+    "verwendung": "Currys, Nudeln, Gemüse, Reisgerichte – würzig-süß mit leichter Säure.",
+    "bild": null
+  },
+  {
+    "iso": "THA",
+    "land": "Thailand",
+    "name": "PLATZHALTER – weitere thailändische Soße",
+    "scoville": "PLATZHALTER",
+    "herstellung": "PLATZHALTER: Herstellung dieser Soße eintragen.",
+    "verwendung": "PLATZHALTER: Verwendung bzw. Pairing eintragen.",
+    "bild": null
+  }
+]

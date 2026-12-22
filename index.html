@@ -2,30 +2,593 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
   <title>Für Aaron – 30</title>
   <style>
-    :root { color-scheme: light dark; }
-    body {
+    :root {
+      --bg: #0b0d12;
+      --panel: rgba(18, 21, 29, 0.92);
+      --text: #f2f4f8;
+      --muted: #9aa3b2;
+      --accent: #ff5a1f;
+      --accent2: #ffd166;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
-      padding: 1.5rem;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      display: flex;
-      justify-content: center;
+      line-height: 1.55;
+      overscroll-behavior: none;
     }
-    main {
+    body { overflow: hidden; }
+
+    /* ---------- Globus ---------- */
+    #globe {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      max-width: 40rem;
-      text-align: center;
+      height: 100%;
+      touch-action: none;
+      background: radial-gradient(circle at 50% 45%, #121722 0%, #07090d 70%);
     }
-    h1 { font-size: 1.75rem; margin-bottom: 1rem; }
+
+    /* ---------- Kopfzeile ---------- */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 5;
+      padding: 0.85rem 1rem 1.5rem;
+      text-align: center;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7,9,13,0.85) 0%, rgba(7,9,13,0) 100%);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 5.5vw, 2.4rem);
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.85);
+    }
+    header p {
+      margin: 0.2rem 0 0;
+      font-size: clamp(0.8rem, 3vw, 1rem);
+      color: var(--muted);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+    header .legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(11,13,18,0.55);
+      font-size: 0.75rem;
+      color: var(--muted);
+      backdrop-filter: blur(6px);
+    }
+    header .legend .dot {
+      width: 0.6rem; height: 0.6rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* ---------- Hover-Label ---------- */
+    #label {
+      position: fixed;
+      z-index: 6;
+      pointer-events: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.45rem;
+      background: rgba(10,12,17,0.9);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      line-height: 1.3;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -140%);
+      transition: opacity .12s ease;
+      backdrop-filter: blur(6px);
+    }
+    #label.on { opacity: 1; }
+    #label .sc { color: var(--accent2); font-size: 0.72rem; }
+
+    /* ---------- Bottom-Sheet / Panel ---------- */
+    #sheet {
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: 0;
+      width: min(30rem, 100%);
+      max-height: 78vh;
+      transform: translate(-50%, 105%);
+      transition: transform .32s cubic-bezier(.2,.8,.2,1);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-bottom: 0;
+      border-radius: 1rem 1rem 0 0;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 -12px 40px rgba(0,0,0,0.55);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+    #sheet.open { transform: translate(-50%, 0); }
+    #sheet .grip {
+      width: 2.6rem;
+      height: 0.28rem;
+      margin: 0.55rem auto 0.15rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.28);
+      flex: 0 0 auto;
+    }
+    #sheet .head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.45rem 1rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    #sheet .head .titles { flex: 1 1 auto; min-width: 0; }
+    #sheet h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+    #sheet .land {
+      margin: 0.1rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    #close {
+      flex: 0 0 auto;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    #close:hover { background: rgba(255,255,255,0.14); }
+    #cards {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0.7rem 1rem 1.1rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.75rem;
+      background: rgba(255,255,255,0.035);
+    }
+    .card .name {
+      font-weight: 650;
+      font-size: 1.02rem;
+      margin: 0 0 0.15rem;
+    }
+    .card .scov {
+      display: inline-block;
+      margin: 0 0 0.35rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #1b1200;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    .card p { margin: 0.2rem 0; font-size: 0.87rem; color: #dfe4ec; }
+    .card .lbl { color: var(--muted); }
+    .card.platzhalter { border-left-color: var(--accent2); border-style: dashed; }
+    .card.platzhalter .name { color: var(--accent2); }
+    #sheet .empty { padding: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* Desktop: Panel an der Seite */
+    @media (min-width: 900px) {
+      #sheet {
+        left: auto;
+        right: 1rem;
+        bottom: 1rem;
+        top: 1rem;
+        width: 24rem;
+        max-height: none;
+        border-radius: 1rem;
+        border-bottom: 1px solid var(--border);
+        transform: translateX(calc(100% + 2rem));
+      }
+      #sheet.open { transform: translateX(0); }
+      #sheet .grip { display: none; }
+    }
+
+    /* ---------- Ladeanzeige ---------- */
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: opacity .4s ease;
+    }
+    #loading.hide { opacity: 0; pointer-events: none; }
+    #loading .sp {
+      width: 2rem; height: 2rem;
+      border: 3px solid rgba(255,255,255,0.15);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Hinweis unten ---------- */
+    #hint {
+      position: fixed;
+      z-index: 4;
+      left: 50%;
+      bottom: 0.7rem;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      pointer-events: none;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(11,13,18,0.5);
+      transition: opacity .3s ease;
+    }
+    #hint.hide { opacity: 0; }
   </style>
 </head>
 <body>
-  <main>
+
+  <div id="globe"></div>
+
+  <header>
     <h1>Für Aaron – 30</h1>
-    <p>Inhalt folgt.</p>
-  </main>
+    <p>Eine Welt voller scharfer Soßen</p>
+    <span class="legend"><span class="dot"></span> Länder mit Soßen</span>
+  </header>
+
+  <div id="label" aria-hidden="true"></div>
+
+  <aside id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" hidden>
+    <div class="grip"></div>
+    <div class="head">
+      <div class="titles">
+        <h2 id="sheetTitle">–</h2>
+        <p class="land" id="sheetLand"></p>
+      </div>
+      <button id="close" type="button" aria-label="Schließen">✕</button>
+    </div>
+    <div id="cards"></div>
+  </aside>
+
+  <div id="hint">Ziehen zum Drehen · Klick auf ein Land</div>
+
+  <div id="loading"><div class="sp"></div><div>Globus wird geladen …</div></div>
+
+  <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var GEO_URL = 'https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
+    var SAUCES_URL = 'sauces.json';
+
+    var labelEl = document.getElementById('label');
+    var sheet = document.getElementById('sheet');
+    var sheetTitle = document.getElementById('sheetTitle');
+    var sheetLand = document.getElementById('sheetLand');
+    var cardsEl = document.getElementById('cards');
+    var closeBtn = document.getElementById('close');
+    var hintEl = document.getElementById('hint');
+    var loadingEl = document.getElementById('loading');
+
+    var sauces = [];
+    var byIso = {};       // ISO_A3 -> Saucen[]
+    var isoAlias = {};    // abweichende Datensatz-IDs -> ISO_A3
+    var globe = null;
+
+    // ---------------------------------------------------------------
+    // Saucen laden
+    // ---------------------------------------------------------------
+    function indexSauces(list) {
+      sauces = list || [];
+      byIso = {};
+      sauces.forEach(function (s) {
+        var key = String(s.iso || '').toUpperCase();
+        if (!byIso[key]) byIso[key] = [];
+        byIso[key].push(s);
+      });
+    }
+
+    // ---------------------------------------------------------------
+    // ID-Normalisierung: Natural-Earth nutzt teils -99 für ISO_A3.
+    // Wir bauen einen Alias aus ISO_A3, ISO_A3_EH und ISO_A2.
+    // ---------------------------------------------------------------
+    function norm(v) {
+      return v == null ? '' : String(v).trim().toUpperCase();
+    }
+
+    function buildAlias(props) {
+      var ids = [props.ISO_A3, props.ISO_A3_EH, props.ISO_A2];
+      var primary = norm(props.ISO_A3);
+      if (!primary || primary === '-99' || primary === '-999') {
+        // Fallback: erster brauchbarer Wert aus EH / A2
+        var cand = norm(props.ISO_A3_EH);
+        if (cand && cand !== '-99' && cand !== '-999') primary = cand;
+        else {
+          cand = norm(props.ISO_A2);
+          if (cand && cand !== '-99' && cand !== '-999') primary = cand;
+        }
+      }
+      if (!primary || primary === '-99' || primary === '-999') return null;
+      ids.forEach(function (id) {
+        var n = norm(id);
+        if (n && n !== '-99' && n !== '-999' && n !== primary) isoAlias[n] = primary;
+      });
+      return primary;
+    }
+
+    function resolveIso(id) {
+      var n = norm(id);
+      if (!n) return '';
+      if (byIso[n]) return n;
+      if (isoAlias[n] && byIso[isoAlias[n]]) return isoAlias[n];
+      return '';
+    }
+
+    // ---------------------------------------------------------------
+    // Farben
+    // ---------------------------------------------------------------
+    var BASE = '#232a38';
+    var HILITE = '#ff5a1f';
+    var HILITE_HI = '#ffd166';
+
+    function colorFor(iso, hover) {
+      if (!iso) return BASE;
+      if (hover) return HILITE_HI;
+      return HILITE;
+    }
+
+    // ---------------------------------------------------------------
+    // Panel befüllen
+    // ---------------------------------------------------------------
+    function isPlatzhalter(s) {
+      return /platzhalter/i.test(String(s.name || '')) ||
+             /platzhalter/i.test(String(s.herstellung || '')) ||
+             String(s.iso || '').toUpperCase() === 'PLATZHALTER';
+    }
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSheet(iso, land) {
+      var list = byIso[iso] || [];
+      sheetTitle.textContent = land || (list[0] && list[0].land) || iso;
+      sheetLand.textContent = list.length
+        ? list.length + (list.length === 1 ? ' Soße' : ' Soßen')
+        : '';
+      cardsEl.innerHTML = '';
+      if (!list.length) {
+        cardsEl.innerHTML = '<div class="empty">Für dieses Land ist noch keine Soße eingetragen.</div>';
+      } else {
+        list.forEach(function (s) {
+          var div = document.createElement('article');
+          div.className = 'card' + (isPlatzhalter(s) ? ' platzhalter' : '');
+          var img = '';
+          if (s.bild) {
+            img = '<img src="' + esc(s.bild) + '" alt="' + esc(s.name) + '" ' +
+                  'style="max-width:100%;border-radius:.5rem;margin:.35rem 0 .15rem;display:block">';
+          }
+          div.innerHTML =
+            '<p class="name">' + esc(s.name) + '</p>' +
+            (s.scoville ? '<span class="scov">' + esc(s.scoville) + '</span>' : '') +
+            img +
+            (s.herstellung ? '<p><span class="lbl">Herstellung:</span> ' + esc(s.herstellung) + '</p>' : '') +
+            (s.verwendung ? '<p><span class="lbl">Verwendung:</span> ' + esc(s.verwendung) + '</p>' : '');
+          cardsEl.appendChild(div);
+        });
+      }
+      sheet.hidden = false;
+      // Layout initialisieren, damit der Transition von der Endposition startet
+      void sheet.offsetWidth;
+      sheet.classList.add('open');
+    }
+
+    function closeSheet() {
+      sheet.classList.remove('open');
+      window.setTimeout(function () {
+        if (!sheet.classList.contains('open')) sheet.hidden = true;
+      }, 340);
+    }
+
+    closeBtn.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSheet();
+    });
+
+    // ---------------------------------------------------------------
+    // Globus
+    // ---------------------------------------------------------------
+    // globe.gl rechnet in festen Einheiten: Kugelradius = 100, Kamera-FOV = 50°.
+    // Die Kameradistanz zum Kugelmittelpunkt ist 100 * (1 + altitude).
+    // Über diese Beziehung lässt sich der Globus exakt auf die Bildschirmgröße
+    // skalieren: gewünschter Durchmesser in px -> nötige Kameradistanz.
+    var GLOBE_R = 100;
+    var FOV_DEG = 50;
+
+    function sizeGlobe() {
+      if (!globe) return;
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      globe.width(w).height(h);
+
+      var aspect = w / h;
+      var tanHalf = Math.tan((FOV_DEG / 2) * Math.PI / 180);
+      // Der Globus soll ca. 82 % der kleineren Bildschirmseite einnehmen und
+      // vollständig sichtbar bleiben (Kopfzeile / Hinweis bleiben frei).
+      var diameterPx = Math.min(w, h) * 0.82;
+      // Skalierungsfaktor px pro Globe-Einheit (Radius = 1 Einheit entspricht
+      // dem halben Durchmesser auf dem Bildschirm).
+      var pxPerUnit = diameterPx / (2 * GLOBE_R);
+      // Kameradistanz in Globe-Einheiten: die halbe Bildschirmhöhe muss genau
+      // dist * tan(fov/2) Globe-Einheiten entsprechen.
+      var distUnits = (h / 2) / (pxPerUnit * tanHalf);
+      var alt = Math.max(0.05, distUnits / GLOBE_R - 1);
+      globe.pointOfView({ altitude: alt });
+    }
+
+    function hideLoading() {
+      loadingEl.classList.add('hide');
+      window.setTimeout(function () { loadingEl.style.display = 'none'; }, 450);
+    }
+
+    function hideHint() {
+      hintEl.classList.add('hide');
+    }
+
+    window.addEventListener('resize', sizeGlobe);
+
+    // Start
+    Promise.all([
+      fetch(SAUCES_URL).then(function (r) {
+        if (!r.ok) throw new Error('sauces.json HTTP ' + r.status);
+        return r.json();
+      }),
+      fetch(GEO_URL).then(function (r) {
+        if (!r.ok) throw new Error('GeoJSON HTTP ' + r.status);
+        return r.json();
+      })
+    ]).then(function (res) {
+      indexSauces(res[0]);
+      var geo = res[1];
+
+      globe = new Globe(document.getElementById('globe'))
+        .backgroundColor('rgba(0,0,0,0)')
+        .showAtmosphere(true)
+        .atmosphereColor('#4a7dd6')
+        .atmosphereAltitude(0.14)
+        .showGraticules(false)
+        .enablePointerInteraction(true)
+        .polygonsData(geo.features)
+        .polygonCapColor(function (d) {
+          var p = d.properties || {};
+          var primary = buildAlias(p);
+          var has = primary && byIso[primary];
+          return colorFor(has ? primary : '', false);
+        })
+        .polygonSideColor(function () { return 'rgba(0,0,0,0.45)'; })
+        .polygonStrokeColor(function () { return 'rgba(255,255,255,0.12)'; })
+        .polygonAltitude(function (d) {
+          var p = d.properties || {};
+          var primary = buildAlias(p);
+          return (primary && byIso[primary]) ? 0.012 : 0.004;
+        })
+        .polygonLabel(function (d) {
+          var p = d.properties || {};
+          var primary = buildAlias(p);
+          if (!primary || !byIso[primary]) return '';
+          var n = byIso[primary].length;
+          return '<div style="background:rgba(10,12,17,.92);border:1px solid rgba(255,255,255,.18);' +
+                 'border-radius:.4rem;padding:.3rem .5rem;font-size:12px;color:#f2f4f8;white-space:nowrap">' +
+                 '<b>' + (p.NAME || primary) + '</b><br>' +
+                 '<span style="color:#ffd166">' + n + (n === 1 ? ' Soße' : ' Soßen') + '</span></div>';
+        })
+        .onPolygonHover(function (d) {
+          var p = (d && d.properties) || {};
+          var primary = buildAlias(p);
+          var has = primary && byIso[primary];
+          globe.polygonCapColor(function (dd) {
+            var pp = dd.properties || {};
+            var prim = buildAlias(pp);
+            return colorFor(prim && byIso[prim] ? prim : '', dd === d);
+          });
+          if (has) {
+            labelEl.innerHTML = '<b>' + (p.NAME || primary) + '</b> <span class="sc">' +
+              byIso[primary].length + (byIso[primary].length === 1 ? ' Soße' : ' Soßen') + '</span>';
+            labelEl.classList.add('on');
+          } else {
+            labelEl.classList.remove('on');
+          }
+        })
+        .onPolygonClick(function (d) {
+          var p = (d && d.properties) || {};
+          var primary = buildAlias(p);
+          if (!primary || !byIso[primary]) return;
+          hideHint();
+          renderSheet(primary, p.NAME || primary);
+        })
+        .onGlobeReady(hideLoading);
+
+      // Auto-Rotation über die Three.js-OrbitControls (globe.gl bietet dafür
+      // keine eigene Methode, controls() liefert das OrbitControls-Objekt).
+      var orbit = globe.controls();
+      orbit.enableDamping = true;
+      orbit.dampingFactor = 0.1;
+      orbit.autoRotate = true;
+      orbit.autoRotateSpeed = 0.55;
+
+      sizeGlobe();
+
+      // Touch: Rotation pausiert beim Ziehen, setzt danach fort
+      var canvas = document.querySelector('#globe canvas');
+      if (canvas) {
+        canvas.addEventListener('touchstart', function () {
+          orbit.autoRotateSpeed = 0;
+        }, { passive: true });
+        canvas.addEventListener('touchend', function () {
+          orbit.autoRotateSpeed = 0.55;
+        }, { passive: true });
+      }
+
+      // Klick außerhalb des Panels schließt es (nur Desktop)
+      document.getElementById('globe').addEventListener('click', function (e) {
+        if (window.innerWidth >= 900 && sheet.classList.contains('open')) {
+          // Polygon-Click wird danach ebenfalls behandelt; hier nur bei Nicht-Polygon schließen
+          if (e.target === canvas) closeSheet();
+        }
+      });
+    }).catch(function (err) {
+      loadingEl.innerHTML = '<div style="max-width:24rem;text-align:center;color:#ff8a65">' +
+        'Die Daten konnten nicht geladen werden.<br><small style="color:#9aa3b2">' +
+        esc(err && err.message ? err.message : String(err)) +
+        '<br>Bitte Internetverbindung prüfen und die Seite neu laden.</small></div>';
+      // Globus trotzdem zeigen (ohne Länderdaten)
+      try {
+        globe = new Globe(document.getElementById('globe'))
+          .backgroundColor('rgba(0,0,0,0)')
+          .showAtmosphere(true)
+          .atmosphereColor('#4a7dd6');
+        var orbit2 = globe.controls();
+        orbit2.autoRotate = true;
+        orbit2.autoRotateSpeed = 0.55;
+        sizeGlobe();
+        window.setTimeout(hideLoading, 1200);
+      } catch (e) { /* ignorieren */ }
+    });
+  })();
+  </script>
 </body>
 </html>
