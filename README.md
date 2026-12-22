@@ -93,6 +93,31 @@ hervorgehoben, sobald es mindestens einen Eintrag mit passendem `iso` hat.
 enthalten, weiterhin gestrichelt mit gelber Beschriftung dar, falls später wieder
 Platzhalter ergänzt werden.
 
+## Aaron verkauft die Soßen (KI-Bilder)
+
+In `aaron-verkauf/` liegen KI-generierte Fotos im Hochformat (3:4), auf denen Aaron
+am Höfer-Verkostungsstand steht und die jeweilige Soße präsentiert. Im Soßen-Fokus
+erscheint bei passenden Soßen ein Button **„Aaron verkauft sie“** auf dem Produktfoto;
+ein Klick/Tap wechselt zum KI-Bild (mit kleinem Hinweis „KI-Bild“), erneut klicken
+zeigt wieder das Produktfoto.
+
+- Dateiname = Name des Produktfotos, z. B. `images/mex-cholula-chipotle.jpg` →
+  `aaron-verkauf/mex-cholula-chipotle.jpg`.
+- Der Generator `tools/gen_aaron_verkauf_local.py` schreibt nach jedem Bild
+  automatisch `aaron-verkauf/index.json` (Liste der vorhandenen Produktnamen);
+  die Seite liest das Manifest beim Start. Neue Bilder also einfach erzeugen
+  oder in `aaron-verkauf/` ablegen und
+  `python3 tools/gen_aaron_verkauf_local.py --manifest-only` laufen lassen.
+- In der „Liste“ tragen Soßen mit KI-Bild ein kleines Badge **„Aaron“**; auf
+  Handy/Tablet wird das hochkante KI-Bild ungeschnitten (`contain`) und der
+  Umschalter 44 px hoch dargestellt.
+- Erzeugt mit `minimax-coding-plan/MiniMax-H3-Image` (2K, 3:4) über die
+  Referenzen aus `aaron-fotos/` (2 Aaron-Fotos + Stand) und dem jeweiligen
+  Produktfoto. Prompt: Rollen klar zuweisen („image 1/2 = Aaron, image 3 = Stand,
+  image 4 = Produkt“), volles Szenen-Caption statt kurzer Edit-Anweisung.
+- Die Bilder sind bewusst als KI-Bild gekennzeichnet (erfundenes Schürzenlogo,
+  winzige Etikett-Texte teils ungenau).
+
 ## Prüfen
 Vor Änderungen an `sauces.json` den Linter ausführen:
 
