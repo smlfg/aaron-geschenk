@@ -191,12 +191,15 @@
     #sauce-list-items {
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom, 0));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       flex: 1 1 auto;
       min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
     .sauce-list-item {
       width: 100%;
@@ -205,20 +208,21 @@
       align-items: center;
       gap: 0.75rem;
       text-align: left;
-      padding: 0.55rem 0.8rem;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
       color: var(--text);
       font: inherit;
       cursor: pointer;
+      transition: background .15s ease;
     }
-    .sauce-list-item:hover { background: rgba(255,255,255,0.06); }
+    .sauce-list-item:hover { background: rgba(255,255,255,0.08); }
     .sauce-list-thumb {
       flex: 0 0 auto;
       width: 3rem;
       height: 3rem;
-      border-radius: 0.55rem;
+      border-radius: 0.6rem;
       background: #e8e5de;
       object-fit: contain;
       display: block;
@@ -268,7 +272,7 @@
       z-index: 6;
       pointer-events: none;
       padding: 0.3rem 0.6rem;
-      border-radius: 0.45rem;
+      border-radius: 0.6rem;
       background: rgba(10,12,17,0.9);
       border: 1px solid var(--border);
       font-size: 0.8rem;
@@ -512,7 +516,6 @@
       #close { width: 2.75rem; height: 2.75rem; }
       .chip { min-height: 2.75rem; padding: 0.5rem 0.85rem; }
       .sauce-list-head { padding-top: calc(0.85rem + env(safe-area-inset-top, 0)); }
-      #sauce-list-items { padding-bottom: env(safe-area-inset-bottom, 0); }
     }
 
     /* Desktop: Panel an der Seite */
@@ -1658,7 +1661,7 @@
           if (!primary || !byIso[primary]) return '';
           var n = byIso[primary].length;
           return '<div style="background:rgba(10,12,17,.92);border:1px solid rgba(255,255,255,.18);' +
-                 'border-radius:.4rem;padding:.3rem .5rem;font-size:12px;color:#f2f4f8;white-space:nowrap">' +
+                 'border-radius:.6rem;padding:.3rem .5rem;font-size:12px;color:#f2f4f8;white-space:nowrap">' +
                  '<b>' + (p.NAME || primary) + '</b><br>' +
                  '<span style="color:#ffd166">' + n + (n === 1 ? ' Soße' : ' Soßen') + '</span></div>';
         })
