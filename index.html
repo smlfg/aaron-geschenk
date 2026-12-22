@@ -924,6 +924,11 @@
       #intro, .intro-card, #introBtn { transition: none; }
       .intro-card { transform: none; }
       #sheet, #label { transition: none; }
+      .bild-card img { transition: none; }
+      #introBtn:active, #sauce-list-btn:active, #close:active,
+      #sauce-list-close:active, .sauce-list-item:active,
+      .verkauf-toggle:active, .chip:active { transform: none; }
+      .verkauf-toggle:active { transform: translateX(-50%); }
     }
 
     /* Foto-Morph Liste -> Sheet (View Transitions API) */
@@ -1431,7 +1436,7 @@
       raf = window.requestAnimationFrame(frame);
     }
 
-    function renderFocus() {
+    function renderFocus(animate) {
       var list = current.list;
 
       if (!list.length) {
