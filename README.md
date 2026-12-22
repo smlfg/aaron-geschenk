@@ -21,12 +21,17 @@ Interaktiver 3D-Globus mit scharfen Soßen – eine statische Webseite für Aaro
   HTTP-Server (siehe unten).
 - **Link-Vorschau:** `og-image.png` (1200×630) plus Open-Graph-/Twitter-Tags und
   `favicon.svg` für Teilen per WhatsApp & Co.
-- **Auftakt:** Persönliches Intro-Overlay beim Öffnen („Welt entdecken“).
+- **Auftakt:** Persönliches Intro-Overlay beim Öffnen („Supi dupi – los geht’s“).
   Titel, Button und der persönliche Text stehen oben im Script von `index.html`
-  im Block `INTRO`. `INTRO.text` ist absichtlich noch leer – dort kommt Samuels
-  persönlicher Text hinein (mehrzeilig erlaubt); solange er leer ist, wird kein
-  Textabsatz angezeigt. ESC/Enter schließen den Auftakt, Auto-Rotation pausiert
-  so lange.
+  im Block `INTRO`. `INTRO.text` enthält aktuell den persönlichen Text (Text 1,
+  ca. 140 Wörter, mehrzeilig) und wird im Auftakt angezeigt; darunter steht ein
+  kleiner Insider-Stempel („Schnapsschildkröte · Pferde-Pause“). ESC/Enter
+  schließen den Auftakt, Auto-Rotation pausiert so lange.
+- **Persönliche Färbung:** Der Kopfzeilen-Untertitel nennt die Zahlen („25 Soßen ·
+  11 Länder · 0 % Alkohol · brennt doppelt“), die Listen-Überschrift lautet „Liste
+  für Aaron“. Dazu kommen ein psychedelischer Farbverlauf für Titel, Buttons und
+  Akzente sowie dezente Farbglows im Hintergrund. Die Seite ist öffentlich – die
+  Begriffe sind Insider-Andeutungen, keine Anleitung.
 - **Hervorhebung:** Länder mit Soßen werden orange eingefärbt, beim Hover gelb.
   Ein Hover-Label zeigt Land und Anzahl der Soßen.
 - **Soßen-Fokus (Handy zuerst):** Klick auf ein Land öffnet die Soße im Fokus –

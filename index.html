@@ -29,6 +29,9 @@
       --muted: #9aa3b2;
       --accent: #ff5a1f;
       --accent2: #ffd166;
+      --accent3: #ff4fa3;
+      --accent4: #9b7bff;
+      --acid: #b6ff3b;
       --border: rgba(255,255,255,0.12);
     }
     * { box-sizing: border-box; }
@@ -56,7 +59,11 @@
       height: 100%;
       height: 100dvh;
       touch-action: none;
-      background: radial-gradient(circle at 50% 45%, #121722 0%, #07090d 70%);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(155,123,255,0.16), transparent 42%),
+        radial-gradient(circle at 82% 26%, rgba(255,79,163,0.14), transparent 44%),
+        radial-gradient(circle at 50% 82%, rgba(182,255,59,0.10), transparent 48%),
+        radial-gradient(circle at 50% 45%, #121722 0%, #07090d 70%);
     }
 
     /* ---------- Kopfzeile ---------- */
@@ -73,12 +80,17 @@
       margin: 0;
       font-size: clamp(1.35rem, 5.5vw, 2.4rem);
       letter-spacing: 0.02em;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.85);
+      background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3), var(--accent4), var(--acid));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(0,0,0,0.85));
     }
     header p {
       margin: 0.2rem 0 0;
       font-size: clamp(0.8rem, 3vw, 1rem);
-      color: var(--muted);
+      color: var(--acid);
+      opacity: 0.9;
       text-shadow: 0 2px 10px rgba(0,0,0,0.9);
     }
     header .legend {
@@ -140,9 +152,44 @@
       font-size: 0.78rem;
       cursor: pointer;
       backdrop-filter: blur(6px);
+      transition: transform .11s ease;
     }
     #sauce-list-btn:hover { background: rgba(255,255,255,0.12); }
+    #sauce-list-btn:active { transform: scale(0.97); }
     #sauce-list-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+    /* Auto-Rotation pausieren/fortsetzen (WCAG 2.2.2): rundes 44-px-Tapziel
+       oben rechts in der Kopfzeile, außerhalb des Textflusses. */
+    #rot-toggle {
+      position: absolute;
+      top: calc(0.85rem + env(safe-area-inset-top, 0));
+      right: 1rem;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: rgba(11,13,18,0.55);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    #rot-toggle[hidden] { display: none; }
+    #rot-toggle:hover { background: rgba(255,255,255,0.12); }
+    #rot-toggle[data-rotating="true"] {
+      color: var(--accent2);
+      border-color: rgba(255,209,102,0.5);
+    }
+    #rot-toggle:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 2px;
     }
@@ -151,6 +198,7 @@
       inset: 0;
       z-index: 30;
       display: flex;
+      overflow: hidden;
       background: rgba(7,9,13,0.72);
       -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
@@ -191,8 +239,10 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: transform .11s ease;
     }
     #sauce-list-close:hover { background: rgba(255,255,255,0.14); }
+    #sauce-list-close:active { transform: scale(0.97); }
     #sauce-list-items {
       list-style: none;
       margin: 0;
@@ -220,9 +270,10 @@
       color: var(--text);
       font: inherit;
       cursor: pointer;
-      transition: background .15s ease;
+      transition: background .15s ease, transform .11s ease;
     }
     .sauce-list-item:hover { background: rgba(255,255,255,0.08); }
+    .sauce-list-item:active { transform: scale(0.97); }
     .sauce-list-thumb {
       flex: 0 0 auto;
       width: 3rem;
@@ -268,7 +319,40 @@
       outline: 2px solid #fff;
       outline-offset: 2px;
     }
+    /* Öffnen: Panel sanft einschieben, Zeilen gestaffelt einblenden
+       (nur transform/opacity; Klasse setzt openSauceList() bei jedem Öffnen neu). */
+    #sauce-list.sauce-list--opening .sauce-list-panel {
+      animation: sauceListPanelIn .22s cubic-bezier(.2,.7,.3,1) both;
+    }
+    #sauce-list.sauce-list--opening .sauce-list-item {
+      animation: sauceListItemIn .2s ease-out both;
+    }
+    #sauce-list.sauce-list--opening li:nth-child(1) .sauce-list-item { animation-delay: 0ms; }
+    #sauce-list.sauce-list--opening li:nth-child(2) .sauce-list-item { animation-delay: 12ms; }
+    #sauce-list.sauce-list--opening li:nth-child(3) .sauce-list-item { animation-delay: 24ms; }
+    #sauce-list.sauce-list--opening li:nth-child(4) .sauce-list-item { animation-delay: 36ms; }
+    #sauce-list.sauce-list--opening li:nth-child(5) .sauce-list-item { animation-delay: 48ms; }
+    #sauce-list.sauce-list--opening li:nth-child(6) .sauce-list-item { animation-delay: 60ms; }
+    #sauce-list.sauce-list--opening li:nth-child(7) .sauce-list-item { animation-delay: 72ms; }
+    #sauce-list.sauce-list--opening li:nth-child(8) .sauce-list-item { animation-delay: 84ms; }
+    #sauce-list.sauce-list--opening li:nth-child(9) .sauce-list-item { animation-delay: 96ms; }
+    #sauce-list.sauce-list--opening li:nth-child(10) .sauce-list-item { animation-delay: 108ms; }
+    @keyframes sauceListPanelIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sauceListPanelInDesktop {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes sauceListItemIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     @media (min-width: 900px) {
+      #sauce-list.sauce-list--opening .sauce-list-panel {
+        animation-name: sauceListPanelInDesktop;
+      }
       #sauce-list {
         align-items: center;
         justify-content: center;
@@ -375,8 +459,10 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: transform .11s ease;
     }
     #close:hover { background: rgba(255,255,255,0.14); }
+    #close:active { transform: scale(0.97); }
     #close .ico-x { display: none; }
     #close .ico-back { display: inline; }
 
@@ -406,8 +492,10 @@
       max-width: 13rem;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: transform .11s ease;
     }
     .chip:hover { background: rgba(255,255,255,0.1); }
+    .chip:active { transform: scale(0.97); }
     .chip.active {
       color: #1b1200;
       background: linear-gradient(90deg, var(--accent2), var(--accent));
@@ -430,6 +518,13 @@
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
+    }
+    .sauce.sauce-enter {
+      animation: sauce-in 180ms ease-out;
+    }
+    @keyframes sauce-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
     }
     .focus-grid {
       display: grid;
@@ -467,8 +562,10 @@
       white-space: nowrap;
       cursor: pointer;
       backdrop-filter: blur(6px);
+      transition: transform .11s ease;
     }
     .verkauf-toggle:hover { background: rgba(10,12,17,0.95); }
+    .verkauf-toggle:active { transform: translateX(-50%) scale(0.97); }
     .verkauf-toggle:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
     .verkauf-toggle[aria-pressed="true"] {
       color: #1b1200;
@@ -491,12 +588,26 @@
     }
     .bild-card.aaron .ki-note { display: block; }
     .bild-card.aaron img { object-fit: cover; }
+    /* Konfetti-Burst über dem Bild (einmalig, Canvas per JS, z-index über dem Foto) */
+    .verkauf-burst {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Reduced-Motion-Ersatz: statischer Glow-Rahmen statt Konfetti-Bewegung */
+    .bild-card.verkauf-flash {
+      box-shadow: inset 0 0 0 3px rgba(255, 210, 63, 0.9);
+    }
     .bild-card img {
       width: 100%;
       height: 100%;
       max-height: 34vh;
       object-fit: contain;
       display: block;
+      transition: opacity .18s ease;
     }
     .bild-card .ph {
       width: 100%;
@@ -669,7 +780,11 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      background: radial-gradient(ellipse at 50% 42%, rgba(18, 23, 34, 0.55) 0%, rgba(7, 9, 13, 0.84) 72%);
+      background:
+        radial-gradient(circle at 20% 22%, rgba(155,123,255,0.20), transparent 42%),
+        radial-gradient(circle at 80% 30%, rgba(255,79,163,0.16), transparent 45%),
+        radial-gradient(circle at 50% 84%, rgba(182,255,59,0.12), transparent 46%),
+        radial-gradient(ellipse at 50% 42%, rgba(18, 23, 34, 0.55) 0%, rgba(7, 9, 13, 0.84) 72%);
       -webkit-backdrop-filter: blur(10px) saturate(1.05);
       backdrop-filter: blur(10px) saturate(1.05);
       opacity: 0;
@@ -688,13 +803,38 @@
       border: 1px solid var(--border);
       border-radius: 1.35rem;
       background: linear-gradient(180deg, rgba(24, 28, 39, 0.92) 0%, rgba(14, 17, 24, 0.96) 100%);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 90px rgba(255, 90, 31, 0.07);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 90px rgba(255, 79, 163, 0.12), 0 0 140px rgba(155, 123, 255, 0.08);
       text-align: center;
       opacity: 0;
       transform: translateY(14px) scale(0.97);
       transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .5s ease;
     }
     #intro.show .intro-card { opacity: 1; transform: none; }
+
+    /* Gestaffeltes Einblenden der Karteninhalte (nur opacity/transform) */
+    .intro-card > .intro-eyebrow,
+    .intro-card > #introTitle,
+    .intro-card > .intro-text,
+    .intro-card > #introBtn {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .4s ease, transform .4s ease;
+      transition-delay: 0s;
+    }
+    #intro.show .intro-card > #introTitle { transition-delay: 60ms; }
+    #intro.show .intro-card > .intro-text { transition-delay: 120ms; }
+    #intro.show .intro-card > #introBtn { transition-delay: 180ms; }
+    #intro.show .intro-card > .intro-eyebrow,
+    #intro.show .intro-card > #introTitle,
+    #intro.show .intro-card > .intro-text,
+    #intro.show .intro-card > #introBtn {
+      opacity: 1;
+      transform: none;
+    }
+    /* Button behält seine Hover-Übergänge (box-shadow/filter) */
+    .intro-card > #introBtn {
+      transition: opacity .4s ease, transform .4s ease, box-shadow .2s ease, filter .2s ease;
+    }
     .intro-card::before {
       content: "";
       position: absolute;
@@ -704,8 +844,8 @@
       height: 2px;
       transform: translateX(-50%);
       border-radius: 0 0 999px 999px;
-      background: linear-gradient(90deg, transparent, var(--accent2), var(--accent), transparent);
-      opacity: 0.9;
+      background: linear-gradient(90deg, transparent, var(--acid), var(--accent2), var(--accent), var(--accent3), var(--accent4), transparent);
+      opacity: 0.95;
     }
 
     .intro-eyebrow {
@@ -740,6 +880,17 @@
     }
     .intro-text[hidden] { display: none; }
 
+    .intro-stamp {
+      margin: 1.05rem 0 0;
+      font-size: 0.64rem;
+      font-weight: 650;
+      line-height: 1.75;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--acid);
+      opacity: 0.9;
+    }
+
     #introBtn {
       display: inline-flex;
       align-items: center;
@@ -749,21 +900,21 @@
       padding: 0.7rem 1.55rem;
       border: 0;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+      background: linear-gradient(135deg, var(--acid) 0%, var(--accent2) 28%, var(--accent) 55%, var(--accent3) 80%, var(--accent4) 100%);
       color: #1b1200;
       font: inherit;
       font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255, 90, 31, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 28px rgba(255, 79, 163, 0.28), 0 4px 18px rgba(182, 255, 59, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
     }
     #introBtn:hover {
       filter: brightness(1.06);
-      box-shadow: 0 12px 32px rgba(255, 90, 31, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 34px rgba(255, 79, 163, 0.36), 0 4px 22px rgba(155, 123, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
-    #introBtn:active { transform: translateY(1px) scale(0.99); }
+    #introBtn:active { transform: scale(0.97); transition-duration: .11s; }
     #introBtn:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 3px;
@@ -774,6 +925,9 @@
       .intro-card { transform: none; }
       #sheet, #label { transition: none; }
     }
+
+    /* Foto-Morph Liste -> Sheet (View Transitions API) */
+    ::view-transition-group(sauce-morph) { animation-duration: .28s; }
   </style>
 </head>
 <body>
@@ -782,10 +936,11 @@
 
   <header>
     <h1>Für Aaron – 30</h1>
-    <p>Eine Welt voller scharfer Soßen</p>
+    <p>25 Soßen · 11 Länder · 0 % Alkohol · brennt doppelt</p>
     <span class="legend"><span class="dot"></span> Länder mit Soßen</span>
     <span class="scov-total" id="scoville-total" hidden></span>
     <button id="sauce-list-btn" type="button" aria-haspopup="dialog" aria-controls="sauce-list">Liste</button>
+    <button id="rot-toggle" type="button" aria-label="Auto-Rotation pausieren" hidden><span id="rot-toggle-ico" aria-hidden="true">⏸︎</span></button>
   </header>
 
   <div id="label" aria-hidden="true"></div>
@@ -810,7 +965,7 @@
   <div id="sauce-list" role="dialog" aria-modal="true" aria-labelledby="sauce-list-title" hidden>
     <div class="sauce-list-panel">
       <div class="sauce-list-head">
-        <h2 id="sauce-list-title">Liste</h2>
+        <h2 id="sauce-list-title">Liste für Aaron</h2>
         <button id="sauce-list-close" type="button" aria-label="Liste schließen">✕</button>
       </div>
       <ul id="sauce-list-items"></ul>
@@ -826,6 +981,7 @@
       <p class="intro-eyebrow" id="introEyebrow" hidden></p>
       <h2 id="introTitle"></h2>
       <p class="intro-text" id="introText" hidden></p>
+      <p class="intro-stamp" aria-hidden="true">🐢 Schnapsschildkröte · 🐴 Pferde-Pause</p>
       <button id="introBtn" type="button"></button>
     </div>
   </div>
@@ -843,8 +999,14 @@
     var INTRO = {
       eyebrow: 'Für Aaron – 30',
       title: 'Eine Welt voller scharfer Soßen',
-      text: '', // hier kommt Samuels persönlicher Text hinein (mehrzeilig erlaubt)
-      button: 'Welt entdecken'
+      text: 'Lieber Aaron,\n' +
+        '30 – und ich hab mir für dich extra keinen Alkohol gekauft. Stattdessen 25 scharfe Sachen aus 11 Ländern, die du nicht nur anschauen, sondern ausprobieren sollst. Denn du willst ja nicht nur Zuschauer sein.\n\n' +
+        'Ich hab nachgezählt: vier Jahre Chat, unzählige Goas, Fusion, der 1. Mai in Beutelsbach, Briefe mit den besten Briefmarken der Welt und mindestens ein Yormas-Dreier. Du hast mich immer wieder mitgenommen – auf Festivals, in Gespräche und aus meiner Komfortzone.\n\n' +
+        'Diese Soßen sind mein „Supi dupi“ dazu: scharf, ehrlich, manchmal unbequem – und sie brennen zweimal. Einmal jetzt, einmal wenn du klar im Kopf bleibst und merkst, was du willst.\n\n' +
+        'Danke, dass du so bist, wie du bist. Bleib offen, bleib neugierig, bleib clean, wenn’s dir guttut – und probier alles, was dir schmeckt.\n' +
+        'Alles Gute zum 30., du Schnapsschildkröte.\n' +
+        'Dein Samuel',
+      button: 'Supi dupi – los geht’s'
     };
 
     var GEO_URL = 'vendor/ne_110m_admin_0_countries.geojson';
@@ -874,6 +1036,8 @@
     var sauceListBtn = document.getElementById('sauce-list-btn');
     var sauceListCloseBtn = document.getElementById('sauce-list-close');
     var sauceListItemsEl = document.getElementById('sauce-list-items');
+    var rotToggleBtn = document.getElementById('rot-toggle');
+    var rotToggleIcon = document.getElementById('rot-toggle-ico');
 
     // KI-Bilder „Aaron verkauft die Soße“ (Dateiname = Name des Produktfotos).
     // Der Generator (tools/gen_aaron_verkauf_local.py) schreibt die vorhandenen
@@ -906,6 +1070,7 @@
     var isoAlias = {};    // abweichende Datensatz-IDs -> ISO_A3
     var globe = null;
     var orbit = null;
+    var baseAlt = 0;
     var lastPolygonClick = 0;
     var worldFeatures = [];
     var current = { iso: '', land: '', list: [], idx: 0 };
@@ -913,10 +1078,53 @@
     // Auftakt-Zustand
     var REDUCED_MOTION = !!(window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    // Auto-Rotation: autoRotateEnabled ist die gespeicherte Nutzerpräferenz
+    // (Default: an, außer bei prefers-reduced-motion). Ob der Globus sich
+    // tatsächlich dreht, entscheidet applyAutoRotate(): nur wenn Präferenz an,
+    // kein Intro/Sheet/Liste offen und kein Finger auf dem Globus (touchPaused).
+    // Der Pause-Button toggelt die Präferenz auch dann, wenn gerade ein Dialog
+    // offen ist; sie greift, sobald der Dialog geschlossen wird.
+    var AUTO_ROTATE_SPEED = 0.55;
+    var autoRotateEnabled = !REDUCED_MOTION;
+    var touchPaused = false;
+
+    function anyDialogOpen() {
+      return introOpen || sauceListOpen || sheet.classList.contains('open');
+    }
+
+    function applyAutoRotate() {
+      if (!orbit) return;
+      var active = !REDUCED_MOTION && autoRotateEnabled && !anyDialogOpen();
+      orbit.autoRotate = active;
+      orbit.autoRotateSpeed = (active && !touchPaused) ? AUTO_ROTATE_SPEED : 0;
+    }
+
+    function syncRotToggle() {
+      if (!rotToggleBtn) return;
+      rotToggleBtn.hidden = REDUCED_MOTION;
+      var label = autoRotateEnabled ? 'Auto-Rotation pausieren' : 'Auto-Rotation fortsetzen';
+      rotToggleBtn.setAttribute('aria-label', label);
+      rotToggleBtn.setAttribute('title', label);
+      rotToggleBtn.setAttribute('data-rotating', autoRotateEnabled ? 'true' : 'false');
+      if (rotToggleIcon) rotToggleIcon.textContent = autoRotateEnabled ? '⏸\uFE0E' : '▶\uFE0E';
+    }
+
+    if (rotToggleBtn) {
+      rotToggleBtn.addEventListener('click', function () {
+        if (REDUCED_MOTION) return;
+        autoRotateEnabled = !autoRotateEnabled;
+        syncRotToggle();
+        applyAutoRotate();
+      });
+    }
+    syncRotToggle();
+
     var introShown = false;
     var introOpen = false;
     var introTimer = 0;
     var introReturnFocus = null;
+    var verkaufBurstDone = false; // Konfetti nur einmal pro Seitenaufruf
 
     // Listen-Zustand; sheetReturnFocus wird nur beim Öffnen aus der
     // Liste gesetzt (closeSheet gibt den Fokus dann dorthin zurück).
@@ -1139,6 +1347,90 @@
       return '<figure class="bild-card"><div class="ph" aria-hidden="true"><span class="ic">🌶️</span></div></figure>';
     }
 
+    // Einmaliger Konfetti-Burst beim ersten Umschalten auf „Aaron verkauft sie“.
+    // ~48 Canvas-Partikel (Orange/Gelb/Rot/Weiß), Schwerkraft + Luftwiderstand,
+    // ~1 s, danach Canvas entfernen. Reduced Motion: kein Konfetti, nur ein
+    // kurzer statischer Glow-Rahmen ohne Bewegung.
+    function playVerkaufBurst(fig) {
+      if (!fig || verkaufBurstDone) return;
+      verkaufBurstDone = true;
+      try {
+        if (navigator.vibrate) navigator.vibrate(10);
+      } catch (e) { /* Vibrations-API nicht verfügbar */ }
+      if (REDUCED_MOTION) {
+        fig.classList.add('verkauf-flash');
+        window.setTimeout(function () { fig.classList.remove('verkauf-flash'); }, 1100);
+        return;
+      }
+      var rect = fig.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var canvas = document.createElement('canvas');
+      canvas.className = 'verkauf-burst';
+      canvas.setAttribute('aria-hidden', 'true');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      fig.appendChild(canvas);
+      var ctx = canvas.getContext('2d');
+      if (!ctx) { fig.removeChild(canvas); return; }
+      ctx.scale(dpr, dpr);
+      var W = rect.width;
+      var H = rect.height;
+      var colors = ['#ff6a1a', '#ffd23f', '#e63946', '#ffffff'];
+      var parts = [];
+      for (var i = 0; i < 48; i++) {
+        var angle = (-Math.PI / 2) + (Math.random() - 0.5) * Math.PI * 1.25;
+        var speed = 140 + Math.random() * 260;
+        parts.push({
+          x: W * 0.5 + (Math.random() - 0.5) * W * 0.1,
+          y: H * 0.82,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          w: 3 + Math.random() * 4,
+          h: 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 12,
+          color: colors[(Math.random() * colors.length) | 0]
+        });
+      }
+      var duration = 1000;
+      var gravity = 520;
+      var start = performance.now();
+      var last = start;
+      var raf = 0;
+      function frame(now) {
+        var elapsed = now - start;
+        var dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
+        last = now;
+        ctx.clearRect(0, 0, W, H);
+        var damp = Math.exp(-1.6 * dt);
+        var alpha = Math.max(0, 1 - elapsed / duration);
+        for (var j = 0; j < parts.length; j++) {
+          var p = parts[j];
+          p.vy += gravity * dt;
+          p.vx *= damp;
+          p.vy *= damp;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vr * dt;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if (elapsed < duration) {
+          raf = window.requestAnimationFrame(frame);
+        } else {
+          window.cancelAnimationFrame(raf);
+          if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+        }
+      }
+      raf = window.requestAnimationFrame(frame);
+    }
+
     function renderFocus() {
       var list = current.list;
 
@@ -1226,7 +1518,13 @@
         : placeholderFig();
 
       var art = document.createElement('article');
-      art.className = 'sauce' + (isPlatzhalter(s) ? ' platzhalter' : '');
+      art.className = 'sauce' + (isPlatzhalter(s) ? ' platzhalter' : '') +
+        (animate ? ' sauce-enter' : '');
+      if (animate) {
+        art.addEventListener('animationend', function () {
+          art.classList.remove('sauce-enter');
+        }, { once: true });
+      }
       art.innerHTML =
         '<div class="focus-grid">' +
           imgHtml +
@@ -1270,6 +1568,7 @@
           fig.classList.toggle('aaron', on);
           verkaufToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
           verkaufToggle.textContent = on ? 'Produktfoto' : 'Aaron verkauft sie';
+          if (on) playVerkaufBurst(fig);
         });
       }
     }
@@ -1277,8 +1576,10 @@
     function selectSauce(i) {
       if (!current.list.length) return;
       var n = current.list.length;
-      current.idx = ((i % n) + n) % n;
-      renderFocus();
+      var idx = ((i % n) + n) % n;
+      var animate = !REDUCED_MOTION && idx !== current.idx && sheet.classList.contains('open');
+      current.idx = idx;
+      renderFocus(animate);
     }
 
     function renderSheet(iso, land, startIdx) {
@@ -1292,7 +1593,7 @@
       // Layout initialisieren, damit der Transition von der Endposition startet
       void sheet.offsetWidth;
       sheet.classList.add('open');
-      if (orbit) orbit.autoRotate = false;
+      applyAutoRotate();
       closeBtn.focus();
     }
 
@@ -1362,7 +1663,7 @@
     function closeSheet() {
       clearHash();
       sheet.classList.remove('open');
-      if (orbit && !REDUCED_MOTION && !sauceListOpen) orbit.autoRotate = true;
+      applyAutoRotate();
       var back = sheetReturnFocus;
       sheetReturnFocus = null;
       if (back && document.contains(back) && typeof back.focus === 'function') {
@@ -1401,13 +1702,17 @@
       introBtn.textContent = button || 'Welt entdecken';
     }
 
+    function introStartAlt() {
+      return baseAlt > 0 ? baseAlt * 1.4 : 2;
+    }
+
     function showIntro() {
       if (introShown) return;
       introShown = true;
       introOpen = true;
       introReturnFocus = document.activeElement;
       introBtn.removeAttribute('tabindex');
-      if (orbit) orbit.autoRotate = false;
+      applyAutoRotate();
 
       introEl.hidden = false;
       // Reflow erzwingen, damit die Übergänge (Opacity/Scale) sicher starten.
@@ -1424,7 +1729,7 @@
       introEl.classList.remove('show');
       // Sofort aus der Tab-Reihenfolge nehmen; hidden folgt nach der Animation.
       introBtn.tabIndex = -1;
-      if (orbit && !REDUCED_MOTION && !sheet.classList.contains('open')) orbit.autoRotate = true;
+      applyAutoRotate();
 
       var back = introReturnFocus;
       introReturnFocus = null;
@@ -1488,9 +1793,7 @@
       if (!sauceListOpen) return;
       sauceListOpen = false;
       sauceListEl.hidden = true;
-      if (orbit && !REDUCED_MOTION && !sheet.classList.contains('open')) {
-        orbit.autoRotate = true;
-      }
+      applyAutoRotate();
       if (returnFocus !== false && sauceListBtn && document.contains(sauceListBtn)) {
         sauceListBtn.focus();
       }
@@ -1500,11 +1803,11 @@
       if (introOpen) return; // Auftakt hat Vorrang
       sauceListOpen = true;
       sauceListEl.hidden = false;
-      if (orbit) orbit.autoRotate = false;
+      applyAutoRotate();
       sauceListCloseBtn.focus();
     }
 
-    function openSauceFromList(sauce) {
+    function openSauceFromList(sauce, sourceBtn) {
       var iso = String((sauce && sauce.iso) || '').toUpperCase();
       var list = byIso[iso] || [];
       var idx = list.indexOf(sauce);
@@ -1517,13 +1820,56 @@
           break;
         }
       }
-      // Dialog ohne Fokus-Rückgabe schließen: renderSheet fokussiert #close,
-      // closeSheet gibt den Fokus später an den Listen-Button zurück.
-      closeSauceList(false);
-      sheetReturnFocus = sauceListBtn;
-      if (feature) focusCountry(feature);
-      hideHint();
-      renderSheet(iso, (sauce && sauce.land) || iso, idx);
+      var doOpen = function () {
+        // Dialog ohne Fokus-Rückgabe schließen: renderSheet fokussiert #close,
+        // closeSheet gibt den Fokus später an den Listen-Button zurück.
+        closeSauceList(false);
+        sheetReturnFocus = sauceListBtn;
+        if (feature) focusCountry(feature);
+        hideHint();
+        renderSheet(iso, (sauce && sauce.land) || iso, idx);
+      };
+
+      var thumb = sourceBtn && sourceBtn.querySelector
+        ? sourceBtn.querySelector('img.sauce-list-thumb')
+        : null;
+      if (!thumb || typeof document.startViewTransition !== 'function' || REDUCED_MOTION) {
+        doOpen();
+        return;
+      }
+
+      // Foto-Morph: Thumb und Zielbild im Sheet teilen sich für die Dauer des
+      // Übergangs denselben view-transition-name. Der Name liegt immer nur auf
+      // genau einem Element (vor dem Öffnen Thumb, danach Sheet-Bild).
+      var morphName = 'sauce-morph';
+      var transition;
+      var clear = function () {
+        thumb.style.viewTransitionName = '';
+        var sheetImg = sheet.querySelector('.bild-card img');
+        if (sheetImg) sheetImg.style.viewTransitionName = '';
+      };
+      thumb.style.viewTransitionName = morphName;
+      try {
+        transition = document.startViewTransition(function () {
+          thumb.style.viewTransitionName = '';
+          doOpen();
+          var sheetImg = sheet.querySelector('.bild-card img');
+          if (sheetImg) sheetImg.style.viewTransitionName = morphName;
+        });
+      } catch (err) {
+        clear();
+        doOpen();
+        return;
+      }
+      if (transition && transition.finished) {
+        if (typeof transition.finished.finally === 'function') {
+          transition.finished.finally(clear);
+        } else {
+          transition.finished.then(clear, clear);
+        }
+      } else {
+        clear();
+      }
     }
 
     function buildSauceList() {
@@ -1552,7 +1898,7 @@
               '<span class="sauce-list-thumb sauce-list-thumb--ph" aria-hidden="true">🌶️</span>';
           });
         }
-        btn.addEventListener('click', function () { openSauceFromList(s); });
+        btn.addEventListener('click', function () { openSauceFromList(s, btn); });
         li.appendChild(btn);
         sauceListItemsEl.appendChild(li);
       });
@@ -1653,7 +1999,10 @@
       // dist * tan(fov/2) Globe-Einheiten entsprechen.
       var distUnits = (h / 2) / (pxPerUnit * tanHalf);
       var alt = Math.max(0.05, distUnits / GLOBE_R - 1);
-      globe.pointOfView({ altitude: alt });
+      baseAlt = alt;
+      globe.pointOfView({
+        altitude: (introOpen && !REDUCED_MOTION) ? introStartAlt() : alt
+      });
     }
 
     // Mittelpunkt eines Landes (Bounding-Box der GeoJSON-Koordinaten)
@@ -1678,10 +2027,63 @@
       return { lat: (minLat + maxLat) / 2, lng: (minLng + maxLng) / 2 };
     }
 
+    // Ripple-Ring beim Öffnen eines Landes: 3 gestaffelte Ringe, die vom
+    // Landesmittelpunkt expandieren und ausblenden.
+    var RIPPLE_RINGS = 3;
+    var RIPPLE_STAGGER_MS = 140;
+    var RIPPLE_LIFE_MS = 800; // ringMaxRadius / ringPropagationSpeed
+    var RIPPLE_DURATION_MS = (RIPPLE_RINGS - 1) * RIPPLE_STAGGER_MS + RIPPLE_LIFE_MS + 40;
+    var RIPPLE_COLORS = [
+      'rgba(255,209,102,0.95)',
+      'rgba(255,90,31,0.8)',
+      'rgba(255,90,31,0)'
+    ];
+    var rippleTimers = [];
+
+    function clearRipple() {
+      for (var i = 0; i < rippleTimers.length; i++) {
+        window.clearTimeout(rippleTimers[i]);
+      }
+      rippleTimers = [];
+    }
+
+    function rippleAt(lat, lng) {
+      if (REDUCED_MOTION || !globe || typeof globe.ringsData !== 'function') return;
+      clearRipple();
+      // Alte Ringe sofort entfernen, damit bei schnellem Tippen nichts stapelt.
+      globe.ringsData([]);
+
+      // Feste Datenobjekte: bereits laufende Ringe behalten ihre Identität,
+      // ringRepeatPeriod = 0 sorgt dafür, dass jedes Objekt genau einen Ring
+      // startet (kein Dauer-Loop).
+      var rings = [];
+      for (var i = 0; i < RIPPLE_RINGS; i++) {
+        rings.push({ lat: lat, lng: lng });
+      }
+      var active = [];
+      var spawn = function (idx) {
+        active.push(rings[idx]);
+        globe.ringsData(active.slice());
+      };
+      spawn(0);
+      for (var j = 1; j < RIPPLE_RINGS; j++) {
+        (function (idx) {
+          rippleTimers.push(window.setTimeout(function () {
+            if (globe) spawn(idx);
+          }, idx * RIPPLE_STAGGER_MS));
+        })(j);
+      }
+      rippleTimers.push(window.setTimeout(function () {
+        clearRipple();
+        if (globe) globe.ringsData([]);
+      }, RIPPLE_DURATION_MS));
+    }
+
     function focusCountry(d) {
       if (!globe || !d) return;
       var c = featureCenter(d);
       if (!c) return;
+      rippleAt(c.lat, c.lng);
       var cam = globe.pointOfView() || {};
       globe.pointOfView({
         lat: c.lat,
@@ -1791,6 +2193,14 @@
         .polygonSideColor(function () { return 'rgba(0,0,0,0.45)'; })
         .polygonStrokeColor(function () { return 'rgba(255,255,255,0.12)'; })
         .polygonAltitude(polygonAltitudeFor)
+        .ringsData([])
+        .ringLat('lat')
+        .ringLng('lng')
+        .ringAltitude(0.015)
+        .ringColor(function () { return RIPPLE_COLORS; })
+        .ringMaxRadius(3.6)
+        .ringPropagationSpeed(4.5)
+        .ringRepeatPeriod(function () { return 0; })
         .polygonLabel(function (d) {
           var p = d.properties || {};
           var primary = buildAlias(p);
@@ -1828,8 +2238,7 @@
       orbit = globe.controls();
       orbit.enableDamping = true;
       orbit.dampingFactor = 0.1;
-      orbit.autoRotate = !REDUCED_MOTION;
-      orbit.autoRotateSpeed = 0.55;
+      applyAutoRotate();
 
       // Start über Ostasien: dort liegen die meisten Soßenländer beieinander.
       globe.pointOfView({ lat: 22, lng: 105 });
@@ -1852,7 +2261,8 @@
       if (canvas) {
         var tapX = 0, tapY = 0, tapT = 0, tapMoved = false;
         canvas.addEventListener('touchstart', function (e) {
-          orbit.autoRotateSpeed = 0;
+          touchPaused = true;
+          applyAutoRotate();
           if (e.touches.length === 1) {
             tapX = e.touches[0].clientX;
             tapY = e.touches[0].clientY;
@@ -1870,7 +2280,8 @@
           }
         }, { passive: true });
         canvas.addEventListener('touchend', function (e) {
-          orbit.autoRotateSpeed = 0.55;
+          touchPaused = false;
+          applyAutoRotate();
           if (tapMoved || Date.now() - tapT > 600) return;
           var t = e.changedTouches && e.changedTouches[0];
           if (!t) return;
@@ -1899,8 +2310,7 @@
           .showAtmosphere(true)
           .atmosphereColor('#4a7dd6');
         orbit = globe.controls();
-        orbit.autoRotate = !REDUCED_MOTION;
-        orbit.autoRotateSpeed = 0.55;
+        applyAutoRotate();
         sizeGlobe();
         window.setTimeout(hideLoading, 1200);
       } catch (e) { /* ignorieren */ }

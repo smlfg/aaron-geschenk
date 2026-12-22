@@ -54,3 +54,16 @@ Candidates/Gaps (nach Priorität):
 Decision: BUILD LAST, aber klein (Liste/Suche + `rezept`/`quelle` + Soßen-Hash zuerst; Tasting-Checkliste danach; PWA nur auf Zuruf)
 Saved: kein neues Framework/Backend nötig – alles mit dem vorhandenen Vanille-JS + `sauces.json` machbar
 Residual risk: Jede Ergänzung muss die 340-px-/Touch-Tests im Kopf behalten; sonst wird die Geschenk-Seite zur App mit Pflege.
+
+## 5. Animationen
+
+Problem: Die Seite soll sich beim Antippen und Wechseln lebendig anfühlen (Geschenk-Moment), ohne Bibliothek, ohne Ruckeln auf dem Handy und ohne Reduced-Motion zu verletzen.
+Searched: internal ✓ (Animationen heute: Intro-Fade/Scale, Sheet-Slide 320 ms, Kameraflug 800 ms, Auto-Rotation, Hover-Label, Spinner; Liste/Toggle/Bildwechsel sind hart) · official ✓ (globe.gl Arcs/Rings/pointOfView, MDN View Transitions, Chrome Modern Web Guidance Motion) · external ✓ ("globe.gl animation rings arcs", "View Transitions API static site", "celebration confetti micro-interactions reduced motion")
+Candidates:
+- globe.gl Rings/Arcs (offiziell, bereits gebündelt) — https://github.com/vasturiano/globe.gl/tree/master/example/emit-arcs-on-click — deckt Ripple-Ring beim Antippen eines Landes + kurze Leuchtspur; fehlt: nichts, nur `ringsData`/`ringColor` (bei Reduced Motion aus). Pause-Knopf für Auto-Rotation fehlt dagegen (WCAG 2.2.2, Chrome Guidance Motion).
+- View Transitions API (same-document, Baseline 2025; cross-document seit Dez. 2026) — https://developer.chrome.com/docs/web-platform/view-transitions · https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition — deckt Morph vom Listen-Mini-Bild ins Sheet-Foto mit `view-transition-name` und Fade beim Soßenwechsel; fehlt in älteren Browsern (Fallback = harter Schnitt, progressiv).
+- CSS-Micro-Interactions ohne Lib (Chrome Modern Web Guidance Motion) — https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/motion — deckt Button-Press (100 ms), Toggle-Slide (150 ms), Listen-Stagger, KI-Bild-Crossfade, `prefers-reduced-motion` pro Effekt; fehlt: nichts, kein GSAP/Lottie/confetti-Paket nötig.
+- Celebration/Confetti nur als Canvas, 40–80 Partikel, 0,8–1,5 s, statischer Ersatz bei Reduced Motion — https://www.exodeui.com/learn/celebration-confetti-animation/ · Gift-Unboxing-Referenz https://github.com/natnaelengeda/v0-gift-unboxing-animation — deckt einen einzigen „Moment“ (z. B. erster „Aaron verkauft sie“-Tap); fehlt: Zurückhaltung, nicht bei jedem Klick.
+Decision: ADAPT (Vanilla-CSS/JS + globe.gl-Rings + optional View Transitions; keine Animations-Bibliothek, keine Sound-Autoplay)
+Saved: ~100 KB+ GSAP/Lottie/Canvas-Confetti-Lib, Build-Schritt, zusätzliche Requests
+Residual risk: Jede neue Bewegung braucht einen Reduced-Motion-Zweig und einen Mobile-Test (390 px, keine Frame-Drops, Auto-Rotation pausierbar).
