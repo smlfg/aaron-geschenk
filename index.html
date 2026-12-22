@@ -95,52 +95,29 @@
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
     }
-    .heat-filter {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+    header .scov-total {
+      display: inline-flex;
       align-items: center;
-      gap: 0.2rem;
-      width: fit-content;
-      max-width: 100%;
-      margin: 0.45rem auto 0;
-      padding: 0.18rem;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+      margin-left: 0.45rem;
+      padding: 0.25rem 0.7rem;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: rgba(11,13,18,0.55);
+      font-size: 0.75rem;
+      color: var(--accent2);
+      font-weight: 650;
       backdrop-filter: blur(6px);
-      pointer-events: auto;
     }
-    .heat-filter .heat-label {
-      padding: 0 0.35rem 0 0.45rem;
-      font-size: 0.64rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+    header .scov-total[hidden] { display: none; }
+    #sheetScovTotal {
+      margin: 0.35rem 0 0;
+      font-size: 0.73rem;
       color: var(--muted);
     }
-    .heat-chip {
-      border: 0;
-      border-radius: 999px;
-      padding: 0.2rem 0.58rem;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-size: 0.68rem;
-      line-height: 1.35;
-      cursor: pointer;
-      transition: background .15s ease, color .15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .heat-chip:hover { color: var(--text); }
-    .heat-chip[aria-pressed="true"] {
-      background: var(--accent2);
-      color: #211600;
-      font-weight: 700;
-    }
-    .heat-chip:focus-visible {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
-    }
+    #sheetScovTotal[hidden] { display: none; }
+    #sheetScovTotal strong { color: var(--accent2); font-weight: 650; }
     /* ---------- Hover-Label ---------- */
     #label {
       position: fixed;
@@ -384,9 +361,12 @@
     .sauce.platzhalter .use-card { border-left-color: var(--accent2); }
     #sheet .empty { padding: 1rem 0; color: var(--muted); font-size: 0.9rem; }
 
-    @media (max-width: 340px) {
+    @media (max-width: 480px) {
       .focus-grid { grid-template-columns: 1fr; }
-      .bild-card img { max-height: 28vh; }
+      .bild-card { min-height: 0; }
+      .bild-card img { max-height: 24vh; }
+      #close { width: 2.75rem; height: 2.75rem; }
+      .chip { min-height: 2.75rem; padding: 0.5rem 0.85rem; }
     }
 
     /* Desktop: Panel an der Seite */
@@ -571,6 +551,7 @@
     @media (prefers-reduced-motion: reduce) {
       #intro, .intro-card, #introBtn { transition: none; }
       .intro-card { transform: none; }
+      #sheet, #label { transition: none; }
     }
   </style>
 </head>
@@ -582,13 +563,7 @@
     <h1>Für Aaron – 30</h1>
     <p>Eine Welt voller scharfer Soßen</p>
     <span class="legend"><span class="dot"></span> Länder mit Soßen</span>
-    <div class="heat-filter" role="group" aria-label="Nach Schärfe filtern">
-      <span class="heat-label">Schärfe</span>
-      <button type="button" class="heat-chip" data-heat="all" aria-pressed="true">Alle</button>
-      <button type="button" class="heat-chip" data-heat="mild" aria-pressed="false" title="bis 5.000 SHU">Mild</button>
-      <button type="button" class="heat-chip" data-heat="mittel" aria-pressed="false" title="5.000–30.000 SHU">Mittel</button>
-      <button type="button" class="heat-chip" data-heat="scharf" aria-pressed="false" title="über 30.000 SHU">Scharf</button>
-    </div>
+    <span class="scov-total" id="scoville-total" hidden></span>
   </header>
 
   <div id="label" aria-hidden="true"></div>
@@ -603,6 +578,7 @@
         <p class="eyebrow" id="sheetLand"></p>
         <h2 id="sheetTitle">–</h2>
         <span class="scov" id="sheetScov" hidden></span>
+        <p id="sheetScovTotal" hidden></p>
       </div>
     </div>
     <div id="pager" hidden></div>
@@ -647,6 +623,8 @@
     var sheetTitle = document.getElementById('sheetTitle');
     var sheetLand = document.getElementById('sheetLand');
     var sheetScov = document.getElementById('sheetScov');
+    var sheetScovTotal = document.getElementById('sheetScovTotal');
+    var scovilleTotalEl = document.getElementById('scoville-total');
     var pagerEl = document.getElementById('pager');
     var cardsEl = document.getElementById('cards');
     var closeBtn = document.getElementById('close');
@@ -657,12 +635,12 @@
     var introTitle = document.getElementById('introTitle');
     var introText = document.getElementById('introText');
     var introBtn = document.getElementById('introBtn');
-    var heatBtns = document.querySelectorAll('.heat-chip');
 
     var allSauces = [];
-    var heatFilter = 'all';
     var sauces = [];
     var byIso = {};       // ISO_A3 -> Saucen[]
+    var bySlug = {};      // Slug -> { sauce, iso, idx, slug }
+    var slugTokenAlias = {}; // eindeutiger Slug-Token -> Eintrag in bySlug
     var isoAlias = {};    // abweichende Datensatz-IDs -> ISO_A3
     var globe = null;
     var orbit = null;
@@ -679,55 +657,107 @@
     var introReturnFocus = null;
 
     // ---------------------------------------------------------------
-    // Saucen laden + Schärfe-Filter
+    // Saucen laden
     // ---------------------------------------------------------------
-    function heatBucket(s) {
-      var nums = String((s && s.scoville) || '').match(/\d[\d.]*/g) || [];
-      var vals = nums.map(function (n) {
-        return parseInt(n.replace(/\./g, ''), 10);
-      }).filter(function (n) { return isFinite(n); });
-      if (!vals.length) return '';
-      var hi = Math.max.apply(null, vals); // obere Grenze der angegebenen Schärfe
-      if (hi <= 5000) return 'mild';
-      if (hi <= 30000) return 'mittel';
-      return 'scharf';
+    // Slug aus einem Soßennamen: NFD, Diakritika entfernen, ß->ss,
+    // Kleinbuchstaben, alles außer [a-z0-9] -> '-', '-' kollabieren/trimmen.
+    function sauceSlug(name) {
+      return String(name == null ? '' : name)
+        .replace(/ß/g, 'ss').replace(/ẞ/g, 'SS')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/-{2,}/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    // Kumulierte Schärfe: Scoville-Spannen aus "ca. 1.000–2.500 SHU" lesen.
+    // Einzelwert gilt als min = max. Formatierung deutsch (1.000er-Punkte).
+    function parseScovilleRange(str) {
+      var nums = String(str == null ? '' : str)
+        .replace(/SHU/gi, '').replace(/ca\.?/gi, '')
+        .split(/[–—-]/).map(function (part) {
+          var n = parseInt(part.replace(/\./g, '').replace(/[^\d]/g, ''), 10);
+          return isNaN(n) ? null : n;
+        }).filter(function (n) { return n !== null; });
+      if (!nums.length) return null;
+      return { min: nums[0], max: nums.length > 1 ? nums[1] : nums[0] };
+    }
+
+    function formatSHU(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function cumulativeScoville(list) {
+      var min = 0, max = 0, count = 0;
+      (list || []).forEach(function (s) {
+        var r = parseScovilleRange(s && s.scoville);
+        if (!r) return;
+        min += r.min; max += r.max; count++;
+      });
+      return count ? { min: min, max: max, count: count } : null;
+    }
+
+    function formatCumulative(c) {
+      if (!c) return '';
+      return c.min === c.max
+        ? formatSHU(c.min) + ' SHU'
+        : formatSHU(c.min) + '–' + formatSHU(c.max) + ' SHU';
+    }
+
+    function renderScovilleTotal() {
+      if (!scovilleTotalEl) return;
+      var c = cumulativeScoville(allSauces);
+      if (!c) { scovilleTotalEl.hidden = true; scovilleTotalEl.textContent = ''; return; }
+      scovilleTotalEl.textContent = '🌶️ Kumuliert: ' + formatCumulative(c);
+      scovilleTotalEl.hidden = false;
     }
 
     function rebuildByIso() {
-      sauces = allSauces.filter(function (s) {
-        return heatFilter === 'all' || heatBucket(s) === heatFilter;
-      });
+      sauces = allSauces;
       byIso = {};
+      bySlug = {};
+      slugTokenAlias = {};
       sauces.forEach(function (s) {
         var key = String(s.iso || '').toUpperCase();
         if (!byIso[key]) byIso[key] = [];
         byIso[key].push(s);
+      });
+      // Slug-Map in byIso-Reihenfolge aufbauen; Kollisionen erhalten -2, -3, ...
+      Object.keys(byIso).forEach(function (iso) {
+        byIso[iso].forEach(function (s, idx) {
+          var base = sauceSlug(s.name) || 'sauce';
+          var slug = base;
+          var n = 2;
+          while (bySlug[slug]) { slug = base + '-' + n; n++; }
+          var entry = { sauce: s, iso: iso, idx: idx, slug: slug };
+          bySlug[slug] = entry;
+          s._slug = slug;
+        });
+      });
+      // Token-Alias: ein Token, das genau einer Soße gehört, wird Alias (z. B. #chipotle).
+      var tokenCount = {};
+      var tokenEntry = {};
+      Object.keys(bySlug).forEach(function (slug) {
+        var entry = bySlug[slug];
+        var seen = {};
+        sauceSlug(entry.sauce.name).split('-').forEach(function (tok) {
+          if (!tok || seen[tok]) return;
+          seen[tok] = true;
+          tokenCount[tok] = (tokenCount[tok] || 0) + 1;
+          if (!tokenEntry[tok]) tokenEntry[tok] = entry;
+        });
+      });
+      Object.keys(tokenCount).forEach(function (tok) {
+        if (tokenCount[tok] === 1) slugTokenAlias[tok] = tokenEntry[tok];
       });
     }
 
     function indexSauces(list) {
       allSauces = list || [];
       rebuildByIso();
-    }
-
-    function updateHeatButtons() {
-      Array.prototype.forEach.call(heatBtns, function (btn) {
-        var active = btn.getAttribute('data-heat') === heatFilter;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-    }
-
-    function applyHeatFilter(mode) {
-      if (mode !== 'all' && mode !== 'mild' && mode !== 'mittel' && mode !== 'scharf') mode = 'all';
-      if (mode === heatFilter) return;
-      heatFilter = mode;
-      rebuildByIso();
-      updateHeatButtons();
-      if (sheet.classList.contains('open')) closeSheet();
-      if (globe) {
-        globe.polygonCapColor(polygonCapFor);
-        globe.polygonAltitude(polygonAltitudeFor);
-      }
+      renderScovilleTotal();
     }
 
     function polygonCapFor(d) {
@@ -850,6 +880,8 @@
         sheetLand.textContent = '';
         sheetScov.hidden = true;
         sheetScov.textContent = '';
+        sheetScovTotal.hidden = true;
+        sheetScovTotal.textContent = '';
         pagerEl.hidden = true;
         pagerEl.innerHTML = '';
         cardsEl.innerHTML = '<div class="empty">Für dieses Land ist noch keine Soße eingetragen.</div>';
@@ -858,6 +890,8 @@
 
       var s = list[current.idx] || list[0];
 
+      // Aktuelle Soße in die URL spiegeln (replaceState löst kein hashchange aus).
+      setHashForSauce(s);
       sheetTitle.textContent = s.name;
       sheetLand.textContent = (current.land || s.land || current.iso) +
         (list.length > 1 ? ' · ' + (current.idx + 1) + ' von ' + list.length : '');
@@ -867,6 +901,17 @@
       } else {
         sheetScov.textContent = '';
         sheetScov.hidden = true;
+      }
+
+      var landTotal = cumulativeScoville(list);
+      if (landTotal) {
+        sheetScovTotal.innerHTML = 'Kumuliert (' + list.length +
+          (list.length === 1 ? ' Soße' : ' Soßen') + '): <strong>' +
+          esc(formatCumulative(landTotal)) + '</strong>';
+        sheetScovTotal.hidden = false;
+      } else {
+        sheetScovTotal.innerHTML = '';
+        sheetScovTotal.hidden = true;
       }
 
       if (list.length > 1) {
@@ -949,11 +994,75 @@
       void sheet.offsetWidth;
       sheet.classList.add('open');
       if (orbit) orbit.autoRotate = false;
+      closeBtn.focus();
+    }
+
+    function setHashForSauce(sauce) {
+      if (!sauce || !sauce._slug) return;
+      var target = '#' + sauce._slug;
+      if (window.location.hash !== target) {
+        history.replaceState(null, '', target);
+      }
+    }
+
+    function clearHash() {
+      if (!window.location.hash) return;
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    // Hash in Priorität auflösen: a) exakter Slug, b) eindeutiger Token-Alias,
+    // c) #<ISO3> (erstes Element), d) #<ISO3>-<n> (n = 1-basierter Index in byIso).
+    function resolveHash(hash) {
+      var raw = String(hash == null ? '' : hash);
+      if (raw.charAt(0) === '#') raw = raw.slice(1);
+      if (!raw) return null;
+      var decoded = raw;
+      try { decoded = decodeURIComponent(raw); } catch (e) { /* ungültig: roh weiter */ }
+      var lower = decoded.toLowerCase();
+      if (bySlug[lower]) return { entry: bySlug[lower], kind: 'slug' };
+      if (slugTokenAlias[lower]) return { entry: slugTokenAlias[lower], kind: 'token' };
+      var up = decoded.toUpperCase();
+      var mIso = /^([A-Z]{3})$/.exec(up);
+      if (mIso && byIso[mIso[1]] && byIso[mIso[1]].length) {
+        return { entry: { sauce: byIso[mIso[1]][0], iso: mIso[1], idx: 0 }, kind: 'iso' };
+      }
+      var mIdx = /^([A-Z]{3})-(\d+)$/.exec(up);
+      if (mIdx && byIso[mIdx[1]]) {
+        var n = parseInt(mIdx[2], 10);
+        if (n >= 1 && n <= byIso[mIdx[1]].length) {
+          return { entry: { sauce: byIso[mIdx[1]][n - 1], iso: mIdx[1], idx: n - 1 }, kind: 'iso-idx' };
+        }
+      }
+      return null;
+    }
+
+    function openFromHash(hash) {
+      var resolved = resolveHash(hash == null ? window.location.hash : hash);
+      if (!resolved) return false;
+      var entry = resolved.entry;
+      var feature = null;
+      for (var i = 0; i < worldFeatures.length; i++) {
+        var primary = buildAlias(worldFeatures[i].properties || {});
+        if (primary && (primary === entry.iso || isoAlias[entry.iso] === primary)) { feature = worldFeatures[i]; break; }
+      }
+      if (feature) focusCountry(feature);
+      var land = (feature && feature.properties && feature.properties.NAME) ||
+                 (entry.sauce && entry.sauce.land) || entry.iso;
+      // Soßen-Hash (#slug, #token, #MEX-2) überspringt den Auftakt; reiner
+      // Land-Hash (#MEX) behält das bisherige Verhalten inkl. Auftakt.
+      if (resolved.kind !== 'iso') {
+        introShown = true;
+        if (introOpen) closeIntro();
+      }
+      hideHint();
+      renderSheet(entry.iso, land, entry.idx);
+      return true;
     }
 
     function closeSheet() {
+      clearHash();
       sheet.classList.remove('open');
-      if (orbit) orbit.autoRotate = true;
+      if (orbit && !REDUCED_MOTION) orbit.autoRotate = true;
       window.setTimeout(function () {
         if (!sheet.classList.contains('open')) sheet.hidden = true;
       }, 340);
@@ -1009,7 +1118,7 @@
       introEl.classList.remove('show');
       // Sofort aus der Tab-Reihenfolge nehmen; hidden folgt nach der Animation.
       introBtn.tabIndex = -1;
-      if (orbit && !sheet.classList.contains('open')) orbit.autoRotate = true;
+      if (orbit && !REDUCED_MOTION && !sheet.classList.contains('open')) orbit.autoRotate = true;
 
       var back = introReturnFocus;
       introReturnFocus = null;
@@ -1064,12 +1173,6 @@
 
     setupIntro();
     introBtn.addEventListener('click', closeIntro);
-    updateHeatButtons();
-    Array.prototype.forEach.call(heatBtns, function (btn) {
-      btn.addEventListener('click', function () {
-        applyHeatFilter(btn.getAttribute('data-heat'));
-      });
-    });
 
     // Wischen über den Inhalt wechselt zwischen Soßen desselben Landes
     var touchX = 0, touchY = 0;
@@ -1149,7 +1252,7 @@
         lat: c.lat,
         lng: c.lng,
         altitude: cam.altitude || 1.5
-      }, 800);
+      }, REDUCED_MOTION ? 0 : 800);
     }
 
     // Tap-Treffer per Punkt-in-Polygon: globe.gl feuert onPolygonClick auf
@@ -1288,26 +1391,21 @@
       orbit = globe.controls();
       orbit.enableDamping = true;
       orbit.dampingFactor = 0.1;
-      orbit.autoRotate = true;
+      orbit.autoRotate = !REDUCED_MOTION;
       orbit.autoRotateSpeed = 0.55;
 
       sizeGlobe();
 
-      // Direktlink auf ein Land, z. B. index.html#MEX
-      (function openFromHash() {
-        var m = /^#([A-Za-z]{3})$/.exec(window.location.hash || '');
-        if (!m) return;
-        var iso = m[1].toUpperCase();
-        if (!byIso[iso]) return;
-        var feature = null;
-        geo.features.forEach(function (f) {
-          if (!feature && buildAlias(f.properties || {}) === iso) feature = f;
-        });
-        if (feature) focusCountry(feature);
-        var land = (feature && feature.properties && feature.properties.NAME) || byIso[iso][0].land;
-        hideHint();
-        renderSheet(iso, land);
-      })();
+      // Direktlink: #MEX, #MEX-2, #cholula-chipotle-hot-sauce oder #chipotle
+      openFromHash(window.location.hash);
+      window.addEventListener('hashchange', function () {
+        var h = window.location.hash || '';
+        if (!h || h === '#') {
+          if (sheet.classList.contains('open')) closeSheet();
+          return;
+        }
+        openFromHash(h);
+      });
 
       // Touch: Rotation pausiert beim Ziehen, setzt danach fort.
       // Kurzer Tap (ohne Ziehen) öffnet das Land unter dem Finger.
@@ -1362,7 +1460,7 @@
           .showAtmosphere(true)
           .atmosphereColor('#4a7dd6');
         orbit = globe.controls();
-        orbit.autoRotate = true;
+        orbit.autoRotate = !REDUCED_MOTION;
         orbit.autoRotateSpeed = 0.55;
         sizeGlobe();
         window.setTimeout(hideLoading, 1200);
