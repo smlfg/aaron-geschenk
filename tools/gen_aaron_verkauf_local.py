@@ -50,7 +50,7 @@ PRODUCTS = {
     "sau-rana-hot-sauce": "a bottle of Rana Hot Sauce red shatta",
     "tha-maepranom": "a jar of Maepranom Thai Chili Paste (Nam Prik Pao)",
     "tha-zab-mike-suki": "a bottle of Zab Mike Suki Sauce (Nam Jim Suki)",
-    "tur-ezogelin-pul-biber": "a packet of Ezogelin Süper Acı Pul Biber crushed red pepper flakes",
+    "tur-ezogelin-pul-biber": "a clear rectangular spice shaker jar with a green screw cap of Ezogelin Süper Acı Pul Biber crushed red pepper flakes",
     "tur-tat-aci-sos": "a bottle of Tat Acı Sos Turkish hot pepper sauce",
     "usa-ab-extra-hot": "a bottle of Angry Birds Extra Hot hot sauce",
     "usa-ab-garlic-reaper": "a bottle of Angry Birds Garlic Reaper hot sauce",
