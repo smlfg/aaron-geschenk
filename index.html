@@ -1666,23 +1666,50 @@
               verkaufToggle.setAttribute('aria-pressed', 'false');
               verkaufToggle.textContent = 'Aaron verkauft sie';
             }
+            verkaufState = false;
+            if (verkaufTimer) { window.clearTimeout(verkaufTimer); verkaufTimer = null; }
+            img.style.opacity = '';
           } else {
+            if (verkaufTimer) { window.clearTimeout(verkaufTimer); verkaufTimer = null; }
             fig.outerHTML = placeholderFig();
           }
         });
       }
       if (verkaufToggle) {
+        // Sanfter Bild-Crossfade (T3): kurz ausblenden, src/alt/class/aria
+        // umschalten, dann einblenden. Der Zielzustand wird sofort logisch
+        // umgeschaltet, damit schnelles Doppelklicken nie falsch landet.
+        var verkaufState = false;
+        var verkaufTimer = null;
+        var applyVerkauf = function (fig, im) {
+          if (!fig.parentNode) return;
+          im.src = verkaufState ? aaronSrc : s.bild;
+          im.alt = verkaufState ? (s.name + ' – Aaron beim Verkaufen (KI-Bild)') : s.name;
+          fig.classList.toggle('aaron', verkaufState);
+          verkaufToggle.setAttribute('aria-pressed', verkaufState ? 'true' : 'false');
+          verkaufToggle.textContent = verkaufState ? 'Produktfoto' : 'Aaron verkauft sie';
+        };
         verkaufToggle.addEventListener('click', function () {
           var fig = verkaufToggle.parentNode;
           var im = fig && fig.querySelector('img');
           if (!im) return;
-          var on = verkaufToggle.getAttribute('aria-pressed') !== 'true';
-          im.src = on ? aaronSrc : s.bild;
-          im.alt = on ? (s.name + ' – Aaron beim Verkaufen (KI-Bild)') : s.name;
-          fig.classList.toggle('aaron', on);
-          verkaufToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-          verkaufToggle.textContent = on ? 'Produktfoto' : 'Aaron verkauft sie';
-          if (on) playVerkaufBurst(fig);
+          verkaufState = !verkaufState;
+          if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+          if (REDUCED_MOTION) {
+            if (verkaufTimer) { window.clearTimeout(verkaufTimer); verkaufTimer = null; }
+            im.style.opacity = '';
+            applyVerkauf(fig, im);
+            return;
+          }
+          im.style.opacity = '0';
+          if (verkaufTimer) window.clearTimeout(verkaufTimer);
+          verkaufTimer = window.setTimeout(function () {
+            verkaufTimer = null;
+            if (!im.parentNode) return;
+            applyVerkauf(fig, im);
+            im.style.opacity = '1';
+            if (verkaufState) playVerkaufBurst(fig);
+          }, 140);
         });
       }
     }
