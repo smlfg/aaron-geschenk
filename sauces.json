@@ -213,7 +213,7 @@
     "scoville": "ca. 500 SHU",
     "herstellung": "Weißer Rettich wird in Stücke geschnitten, mit Salz eingelegt und anschließend mit Chili, Gewürzen und etwas Zucker würzig abgeschmeckt.",
     "verwendung": "Als scharfer Snack für zwischendurch oder als Beilage zu Reis und Nudeln.",
-    "bild": null
+    "bild": "images/chn-fengwei-luobo.jpg"
   },
   {
     "iso": "TUR",
@@ -222,6 +222,6 @@
     "scoville": "ca. 40.000 SHU",
     "herstellung": "Getrocknete scharfe Paprika- bzw. Chilischoten werden gemahlen, geschrotet und als Flocken abgefüllt. Die Schärfe variiert je nach Ernte und Sorte.",
     "verwendung": "Zum Würzen und Schärfen von Fleisch, Eiern, Suppen und Dips.",
-    "bild": null
+    "bild": "images/tur-ezogelin-pul-biber.jpg"
   }
 ]
