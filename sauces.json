@@ -1,83 +1,227 @@
 [
   {
-    "iso": "MEX",
-    "land": "Mexiko",
-    "name": "Chipotle",
-    "scoville": "1.000–2.000 SHU",
-    "herstellung": "Rote Jalapeños, getrocknet und geröstet; mit Tomaten, Zwiebeln und Knoblauch püriert.",
-    "verwendung": "Burritos, Tacos, Quesadillas, Dip zu Chips – der Allzweck unter den scharfen Saucen.",
-    "bild": null
+    "iso": "CHN",
+    "land": "China",
+    "name": "Lao Gan Ma – Crispy Chilli in Oil (香辣脆油辣椒)",
+    "scoville": "ca. 1.000–1.800 SHU",
+    "herstellung": "Chili, Zwiebeln, fermentierte Sojabohnen, Sojaöl und Gewürze wie Salz, Zucker, MSG und Sichuan-Pfefferkörner; knackige Chili- und Zwiebelstücke im gewürzten Öl.",
+    "verwendung": "Verwendet als Soße bzw. Topping für Nudeln, Reis, Dumplings und Pfannengerichte.",
+    "bild": "images/chn-lao-gan-ma-crispy.jpg"
   },
   {
-    "iso": "MEX",
-    "land": "Mexiko",
-    "name": "Salsa Verde",
-    "scoville": "500–1.000 SHU",
-    "herstellung": "Grüne Tomaten, Kreuzkümmel, Knoblauch und Zitronensaft zu einer frischen Salsa püriert.",
-    "verwendung": "Tacos, Enchiladas, als Dip zu Maischips oder auf Grillgemüse.",
-    "bild": null
+    "iso": "CHN",
+    "land": "China",
+    "name": "Lao Gan Ma (老干妈) Peanuts in Chilli Oil (花生油辣椒)",
+    "scoville": "ca. 1.000–2.500 SHU",
+    "herstellung": "Zutaten der Exportversion: Sojaöl (45 %), Chili (42 %), Erdnüsse (4 %), Mononatriumglutamat (E621), Salz, Zucker und Sichuan-Pfeffer; die chinesische Inlandsversion verwendet Rapsöl. Chili und Erdnüsse werden im heißen Öl gebraten und mit den Gewürzen als Öl-Chili-Paste abgefüllt.",
+    "verwendung": "Als scharfe Würzsoße zu Nudeln, Reis, Tofu und Gemüse oder zum Dippen.",
+    "bild": "images/chn-lao-gan-ma-peanuts.jpg"
   },
   {
-    "iso": "MEX",
-    "land": "Mexiko",
-    "name": "PLATZHALTER – weitere mexikanische Soße",
-    "scoville": "PLATZHALTER",
-    "herstellung": "PLATZHALTER: Herstellung dieser Soße eintragen.",
-    "verwendung": "PLATZHALTER: Verwendung bzw. Pairing eintragen.",
-    "bild": null
+    "iso": "CHN",
+    "land": "China",
+    "name": "坛坛乡 剁辣椒 (Tan Tan Xiang Duo La Jiao)",
+    "scoville": "ca. 10.000–25.000 SHU",
+    "herstellung": "Rote Chilischoten werden grob gehackt, mit Salz vermengt und traditionell in Gefäßen fermentiert, teils mit etwas Reiswein oder Knoblauch.",
+    "verwendung": "Als würzige Würzpaste für Hunan-Gerichte wie gedämpften Fischkopf mit gehackter Chili (Duo Jiao Yu Tou) oder zum Würzen von Stir-Frys und Pfannengerichten.",
+    "bild": "images/chn-duo-la-jiao.jpg"
   },
   {
-    "iso": "USA",
-    "land": "Vereinigte Staaten",
-    "name": "Buffalo Wing Sauce",
-    "scoville": "500–1.000 SHU",
-    "herstellung": "Cayenne, Essig, Butter und Frank's RedHot; mit Frischkäse oder Buttermilch cremig.",
-    "verwendung": "Chicken Wings, Chicken Sandwich, Pommes, Käsebrot.",
-    "bild": null
+    "iso": "KOR",
+    "land": "Südkorea",
+    "name": "OBAP Korean Bibimbap Chili Pepper Sauce",
+    "scoville": "ca. 1.000 SHU",
+    "herstellung": "Fertige koreanische Bibimbap-Soße auf Basis von rotem Chili (Gochugaru bzw. Gochujang) mit Knoblauch, Süßungsmittel und weiteren Würzzutaten. Abgefüllt und in Südkorea hergestellt.",
+    "verwendung": "Unter Bibimbap oder Reisgerichte mischen oder als Dip zu Gemüse und Fleisch servieren.",
+    "bild": "images/kor-obap-bibimbap.jpg"
   },
   {
-    "iso": "USA",
-    "land": "Vereinigte Staaten",
-    "name": "Louisiana Hot Sauce",
-    "scoville": "1.000–3.000 SHU",
-    "herstellung": "Cayenne-Pfeffer, Knoblauch, Zwiebeln und Essig, lang gekocht und oft in Flaschen gereift.",
-    "verwendung": "Meeresfrüchte, Gumbo, Brunch-Eier, als Dip für alles.",
-    "bild": null
+    "iso": "JPN",
+    "land": "Japan",
+    "name": "S&B La-Yu Chili Oil",
+    "scoville": "ca. 1.000–2.500 SHU",
+    "herstellung": "Hergestellt aus Sesamöl und Maisöl mit Chiliextrakt aus roten Chilischoten sowie Paprikaextrakt als Farbstoff. Der Chiliextrakt wird mit Sesamöl versetzt.",
+    "verwendung": "Zum Beträufeln von Suppen, Nudeln und Gyoza sowie als Würze für gebratenes Gemüse und Fleisch verwenden.",
+    "bild": "images/jpn-sb-la-yu.jpg"
   },
   {
-    "iso": "USA",
-    "land": "Vereinigte Staaten",
-    "name": "PLATZHALTER – weitere amerikanische Soße",
-    "scoville": "PLATZHALTER",
-    "herstellung": "PLATZHALTER: Herstellung dieser Soße eintragen.",
-    "verwendung": "PLATZHALTER: Verwendung bzw. Pairing eintragen.",
-    "bild": null
+    "iso": "JPN",
+    "land": "Japan",
+    "name": "Japanische Gewürzmischung",
+    "scoville": "ca. 2.000 SHU",
+    "herstellung": "Mischung aus Chiliflocken, Sesam, Orangenschale und weiteren Gewürzen.",
+    "verwendung": "Als Topping für Nudeln, Reis, Suppen oder Gegrilltes gestreut.",
+    "bild": "images/jpn-redcap-small.jpg"
+  },
+  {
+    "iso": "IDN",
+    "land": "Indonesien",
+    "name": "Sambal Brandal",
+    "scoville": "ca. 1.000–2.500 SHU",
+    "herstellung": "Sambal wird aus roten Chilischoten, Zwiebeln, Zucker, Essig und Salz hergestellt. Die Zutaten werden fein gemahlen und zu einer haltbaren Paste eingekocht.",
+    "verwendung": "Passt als scharfe Beilage zu Reis, Fleisch, Eiern oder Brot.",
+    "bild": "images/idn-sambal-brandal.jpg"
+  },
+  {
+    "iso": "IDN",
+    "land": "Indonesien",
+    "name": "Diamond Sambal Asli (indonesische Sambal-Chilisauce)",
+    "scoville": "ca. 1.000–5.000 SHU",
+    "herstellung": "Indonesische Chilisauce aus roten Chilischoten, Wasser, Zucker, Salz, Essig und Knoblauch, zu einer glatten, haltbaren Sambal-Paste verarbeitet. Rezeptur und Schärfe können je nach Variante leicht variieren.",
+    "verwendung": "Als Würzsauce zu Reisgerichten, Nudeln, gebratenem Fleisch oder als Dip zu Snacks.",
+    "bild": "images/idn-sambal-diamond.jpg"
   },
   {
     "iso": "THA",
     "land": "Thailand",
-    "name": "Sriracha",
-    "scoville": "2.000–5.000 SHU",
-    "herstellung": "Chilis, Essig, Zucker, Knoblauch und Sojasauce; Fermentation in Fässern aus Holz.",
-    "verwendung": "Nudeln, Pho, Pizza, Burger, als Grundnote in Saucen und Marinaden.",
-    "bild": null
+    "name": "Maepranom Thai Chili Paste (Nam Prik Pao)",
+    "scoville": "ca. 1.000–5.000 SHU",
+    "herstellung": "Geröstete Chilis, Schalotten, Knoblauch, getrocknete Garnelen, Tamarinde, Zucker und Öl werden zu einer süß-scharfen Chili-Paste (Nam Prik Pao) verkocht.",
+    "verwendung": "Wird als Basis für Tom Yum, Nudelgerichte, Dippsaucen und Reisgerichte verwendet.",
+    "bild": "images/tha-maepranom.jpg"
+  },
+  {
+    "iso": "MEX",
+    "land": "Mexiko",
+    "name": "Cholula Original Hot Sauce",
+    "scoville": "ca. 1.000–2.000 SHU",
+    "herstellung": "Hergestellt aus Wasser, Árbol- und Pequin-Paprika, Salz, Essig, Knoblauchpulver, Gewürzen und Xanthangummi in Mexiko.",
+    "verwendung": "Wenige Tropfen zum Würzen von Eiern, Tacos, Suppen und anderen Gerichten verwenden.",
+    "bild": "images/mex-cholula-original.jpg"
+  },
+  {
+    "iso": "MEX",
+    "land": "Mexiko",
+    "name": "Cholula Chipotle Hot Sauce",
+    "scoville": "ca. 1.000–2.000 SHU",
+    "herstellung": "Hergestellt aus Wasser, Chipotle-Paprika, Salz, Essig, Gewürzen und Xanthangummi in Mexiko.",
+    "verwendung": "Wenige Tropfen zum Würzen von Tacos, Eintöpfen und gegrilltem Fleisch verwenden.",
+    "bild": "images/mex-cholula-chipotle.jpg"
+  },
+  {
+    "iso": "MEX",
+    "land": "Mexiko",
+    "name": "Cholula Chili Lime Hot Sauce",
+    "scoville": "ca. 1.000–2.000 SHU",
+    "herstellung": "Gefertigt aus Guajillo-, Árbol- und Pequin-Chilischoten, Paprika, Zucker, getrockneten Tomaten, natürlichem Limettenaroma und Zitronensäure.",
+    "verwendung": "Wenige Tropfen zum Würzen von Tacos, Burritos, Eiern, Suppen und Grillgemüse verwenden.",
+    "bild": "images/mex-cholula-chili-lime.jpg"
+  },
+  {
+    "iso": "MEX",
+    "land": "Mexiko",
+    "name": "Grüne Jalapeño-Sauce",
+    "scoville": "ca. 500–2.000 SHU",
+    "herstellung": "Grüne Chilis, meist Jalapeño, werden mit Essig, Salz, Knoblauch und Gewürzen fein gemahlen und als fertige Sauce in Flaschen abgefüllt.",
+    "verwendung": "Zum Würzen von Tacos, Nachos, Quesadillas, Eiern oder Fleisch und als milde Tischsauce.",
+    "bild": "images/mex-green-bottle.jpg"
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "Angry Birds Hot Sauce – Green Jalapeño",
+    "scoville": "ca. 1.000–2.500 SHU",
+    "herstellung": "Fertige Tafelsauce auf Basis von grünen Jalapeño-Chilis, gemahlen und mit Essig, Salz sowie Gewürzen zu einer dünnflüssigen Würzsauce verarbeitet und abgefüllt.",
+    "verwendung": "Als milde Tischsauce für Tacos, Burger, Eier, Pizza oder Snacks zum Dippen.",
+    "bild": "images/usa-ab-jalapeno.jpg"
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "Angry Birds Extra Hot Hot Sauce",
+    "scoville": "ca. 25.000 SHU",
+    "herstellung": "Chili-Sauce auf Essigbasis aus dem Angry Birds 5er-Set „Delightfully Destructive Hot Sauces“.",
+    "verwendung": "Sparsam über Speisen geben, etwa zu Eiern, Nudeln oder Grillfleisch, um sie scharf abzuschmecken.",
+    "bild": "images/usa-ab-extra-hot.jpg"
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "Angry Birds Rojo Habanero Hot Pepper Sauce",
+    "scoville": "ca. 10.000–30.000 SHU",
+    "herstellung": "Sauce aus roten Habanero-Chilis mit Essig, Salz und Gewürzen.",
+    "verwendung": "Als scharfe Würzsauce tropfenweise zu Tacos, Eiern, Fleisch, Pizza und Marinaden verwenden.",
+    "bild": "images/usa-ab-rojo-habanero.jpg"
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "Angry Birds Hot Sauce – Black Bird",
+    "scoville": "ca. 1.000–5.000 SHU",
+    "herstellung": "Hergestellt aus pürierten Paprika, Essig, Salz und Gewürzen.",
+    "verwendung": "Zum Würzen von Eiern, Tacos, Sandwiches oder Suppen.",
+    "bild": "images/usa-ab-white.jpg"
+  },
+  {
+    "iso": "USA",
+    "land": "Vereinigte Staaten",
+    "name": "Angry Birds Garlic Reaper Hot Sauce",
+    "scoville": "ca. 100.000–250.000 SHU",
+    "herstellung": "Sauce aus Carolina-Reaper-Chilis, Knoblauch, Rapsöl, Wasser, destilliertem Weißweinessig, Limettensaft, granuliertem Knoblauch, Senf, Chili und Salz.",
+    "verwendung": "Als scharfe Hot Sauce zu Pizza, Wings, Burritos, Nudeln, Marinaden und Sandwiches.",
+    "bild": "images/usa-ab-garlic-reaper.jpg"
+  },
+  {
+    "iso": "TUR",
+    "land": "Türkei",
+    "name": "Tat Acı Sos",
+    "scoville": "ca. 500–2.000 SHU",
+    "herstellung": "Verzehrfertige türkische Chilisoße aus Wasser, Chilipaprikapüree (ca. 17,5 %) und Tomatenpüree, Essig, Salz und Zwiebelpulver, eingedickt mit modifizierter Stärke und Xanthangummi, konserviert mit Natriumbenzoat. Hergestellt von Tat Gıda in der Türkei.",
+    "verwendung": "Zu Kebab, Dürüm, Burgern und gebratenem Fleisch oder als Dip zum Würzen verwenden.",
+    "bild": "images/tur-tat-aci-sos.jpg"
+  },
+  {
+    "iso": "IRN",
+    "land": "Iran",
+    "name": "Sahar Jalapeño Pepper Sauce",
+    "scoville": "ca. 3.000 SHU",
+    "herstellung": "Fertigsoße auf Basis grüner Jalapeño-Chilis, mit Essig, Wasser und Salz püriert und abgefüllt.",
+    "verwendung": "Als scharfe Würzsoße zu Reis-, Fleisch- und Sandwichgerichten oder zum Nachwürzen.",
+    "bild": "images/irn-sahar-jalapeno.jpg"
+  },
+  {
+    "iso": "SAU",
+    "land": "Saudi-Arabien",
+    "name": "Rana Hot Sauce / Shatta (شطة رنا)",
+    "scoville": "ca. 2.000–3.000 SHU",
+    "herstellung": "Essigbasierte, verzehrfertige Chilisoße im Louisiana-Stil (Shatta) aus roten Chilipaprika, Maisessig, Wasser und Salz, eingedickt mit Xanthangummi.",
+    "verwendung": "Zu Falafel, Reisgerichten und gebratenem Fleisch als scharfe Würzsoße verwenden.",
+    "bild": "images/sau-rana-hot-sauce.jpg"
+  },
+  {
+    "iso": "GBR",
+    "land": "Vereinigtes Königreich",
+    "name": "Encona West Indian Exxxtra Hot Pepper Sauce",
+    "scoville": "ca. 25.000–60.000 SHU",
+    "herstellung": "Die Sauce wird in Großbritannien für Grace Foods UK nach karibisch inspirierter Rezeptur hergestellt. Den Großteil bildet eine Peperonipaste aus Habanero, Scotch Bonnet und Bhut Jolokia, ergänzt durch Wasser, Essigsäure, Salz, Zwiebel- und Knoblauchpulver, Senf und modifizierte Maisstärke.",
+    "verwendung": "Sie dient als sehr scharfe Würzsauce zu Fleisch, Hähnchen, Fisch und Gemüse oder als Dip.",
+    "bild": "images/gbr-encona-exxxtra-hot.jpg"
   },
   {
     "iso": "THA",
     "land": "Thailand",
-    "name": "Nam Prik Pao",
-    "scoville": "1.000–3.000 SHU",
-    "herstellung": "Getrocknete Chilies mit Tamarinde, Erdnüssen, Zwiebeln, Knoblauch, Fischsauce und Palmzucker.",
-    "verwendung": "Currys, Nudeln, Gemüse, Reisgerichte – würzig-süß mit leichter Säure.",
+    "name": "Zab Mike Suki Sauce (Nam Jim Suki, Hot & Spicy Korean Chilli)",
+    "scoville": "ca. 1.000–2.000 SHU",
+    "herstellung": "Die Sauce wird in Bangkok aus Chilipaste, rotem Chili, Cayenne-Pfeffer, Knoblauch, Zucker, Essig und Sesam hergestellt.",
+    "verwendung": "Sie dient als Dip für Sukiyaki, Hot Pot und gegrilltes Fleisch, etwa koreanisches BBQ.",
+    "bild": "images/tha-zab-mike-suki.jpg"
+  },
+  {
+    "iso": "CHN",
+    "land": "China",
+    "name": "Fengwei Luobo (风味萝卜) – gewürzter Rettich-Snack",
+    "scoville": "ca. 500 SHU",
+    "herstellung": "Weißer Rettich wird in Stücke geschnitten, mit Salz eingelegt und anschließend mit Chili, Gewürzen und etwas Zucker würzig abgeschmeckt.",
+    "verwendung": "Als scharfer Snack für zwischendurch oder als Beilage zu Reis und Nudeln.",
     "bild": null
   },
   {
-    "iso": "THA",
-    "land": "Thailand",
-    "name": "PLATZHALTER – weitere thailändische Soße",
-    "scoville": "PLATZHALTER",
-    "herstellung": "PLATZHALTER: Herstellung dieser Soße eintragen.",
-    "verwendung": "PLATZHALTER: Verwendung bzw. Pairing eintragen.",
+    "iso": "TUR",
+    "land": "Türkei",
+    "name": "Ezogelin Süper Acı Pul Biber",
+    "scoville": "ca. 40.000 SHU",
+    "herstellung": "Getrocknete scharfe Paprika- bzw. Chilischoten werden gemahlen, geschrotet und als Flocken abgefüllt. Die Schärfe variiert je nach Ernte und Sorte.",
+    "verwendung": "Zum Würzen und Schärfen von Fleisch, Eiern, Suppen und Dips.",
     "bild": null
   }
 ]
