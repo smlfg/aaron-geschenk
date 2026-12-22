@@ -1618,12 +1618,15 @@
       }
 
       var aaronSrc = aaronVerkaufFor(s);
+      var startWithAaron = Boolean(aaronSrc);
       var imgHtml = s.bild
-        ? '<figure class="bild-card"><img src="' + esc(s.bild) + '" alt="' + esc(s.name) +
+        ? '<figure class="bild-card' + (startWithAaron ? ' aaron' : '') + '"><img src="' +
+          esc(startWithAaron ? aaronSrc : s.bild) + '" alt="' +
+          esc(startWithAaron ? (s.name + ' – Aaron beim Verkaufen (KI-Bild)') : s.name) +
           '" loading="lazy" decoding="async">' +
           (aaronSrc
             ? '<span class="ki-note" aria-hidden="true">KI-Bild</span>' +
-              '<button class="verkauf-toggle" type="button" aria-pressed="false">Aaron verkauft sie</button>'
+              '<button class="verkauf-toggle" type="button" aria-pressed="true">Produktfoto</button>'
             : '') +
           '</figure>'
         : placeholderFig();
@@ -1679,7 +1682,7 @@
         // Sanfter Bild-Crossfade (T3): kurz ausblenden, src/alt/class/aria
         // umschalten, dann einblenden. Der Zielzustand wird sofort logisch
         // umgeschaltet, damit schnelles Doppelklicken nie falsch landet.
-        var verkaufState = false;
+        var verkaufState = startWithAaron;
         var verkaufTimer = null;
         var applyVerkauf = function (fig, im) {
           if (!fig.parentNode) return;
