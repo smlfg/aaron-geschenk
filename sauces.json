@@ -6,7 +6,11 @@
     "scoville": "ca. 1.000–1.800 SHU",
     "herstellung": "Chili, Zwiebeln, fermentierte Sojabohnen, Sojaöl und Gewürze wie Salz, Zucker, MSG und Sichuan-Pfefferkörner; knackige Chili- und Zwiebelstücke im gewürzten Öl.",
     "verwendung": "Verwendet als Soße bzw. Topping für Nudeln, Reis, Dumplings und Pfannengerichte.",
-    "bild": "images/chn-lao-gan-ma-crispy.jpg"
+    "bild": "images/chn-lao-gan-ma-crispy.jpg",
+    "region": "Shanghai",
+    "lat": 31.23,
+    "lng": 121.47,
+    "zitat": "Ne muss erstmal noch Edeka wollte mit Diana Hot Pot machen"
   },
   {
     "iso": "CHN",
@@ -15,7 +19,11 @@
     "scoville": "ca. 1.000–2.500 SHU",
     "herstellung": "Zutaten der Exportversion: Sojaöl (45 %), Chili (42 %), Erdnüsse (4 %), Mononatriumglutamat (E621), Salz, Zucker und Sichuan-Pfeffer; die chinesische Inlandsversion verwendet Rapsöl. Chili und Erdnüsse werden im heißen Öl gebraten und mit den Gewürzen als Öl-Chili-Paste abgefüllt.",
     "verwendung": "Als scharfe Würzsoße zu Nudeln, Reis, Tofu und Gemüse oder zum Dippen.",
-    "bild": "images/chn-lao-gan-ma-peanuts.jpg"
+    "bild": "images/chn-lao-gan-ma-peanuts.jpg",
+    "region": "Peking",
+    "lat": 39.9,
+    "lng": 116.41,
+    "zitat": "Weil es da keinen Edamame gibt😂"
   },
   {
     "iso": "CHN",
@@ -24,7 +32,11 @@
     "scoville": "ca. 10.000–25.000 SHU",
     "herstellung": "Rote Chilischoten werden grob gehackt, mit Salz vermengt und traditionell in Gefäßen fermentiert, teils mit etwas Reiswein oder Knoblauch.",
     "verwendung": "Als würzige Würzpaste für Hunan-Gerichte wie gedämpften Fischkopf mit gehackter Chili (Duo Jiao Yu Tou) oder zum Würzen von Stir-Frys und Pfannengerichten.",
-    "bild": "images/chn-duo-la-jiao.jpg"
+    "bild": "images/chn-duo-la-jiao.jpg",
+    "region": "Hunan",
+    "lat": 27.6,
+    "lng": 111.5,
+    "zitat": "Ach du scheiße😂"
   },
   {
     "iso": "KOR",
@@ -33,7 +45,11 @@
     "scoville": "ca. 1.000 SHU",
     "herstellung": "Fertige koreanische Bibimbap-Soße auf Basis von rotem Chili (Gochugaru bzw. Gochujang) mit Knoblauch, Süßungsmittel und weiteren Würzzutaten. Abgefüllt und in Südkorea hergestellt.",
     "verwendung": "Unter Bibimbap oder Reisgerichte mischen oder als Dip zu Gemüse und Fleisch servieren.",
-    "bild": "images/kor-obap-bibimbap.jpg"
+    "bild": "images/kor-obap-bibimbap.jpg",
+    "region": "Seoul",
+    "lat": 37.57,
+    "lng": 126.98,
+    "zitat": "Sehr gut, erlöst mich außer dieser langweile😂"
   },
   {
     "iso": "JPN",
@@ -42,7 +58,11 @@
     "scoville": "ca. 1.000–2.500 SHU",
     "herstellung": "Hergestellt aus Sesamöl und Maisöl mit Chiliextrakt aus roten Chilischoten sowie Paprikaextrakt als Farbstoff. Der Chiliextrakt wird mit Sesamöl versetzt.",
     "verwendung": "Zum Beträufeln von Suppen, Nudeln und Gyoza sowie als Würze für gebratenes Gemüse und Fleisch verwenden.",
-    "bild": "images/jpn-sb-la-yu.jpg"
+    "bild": "images/jpn-sb-la-yu.jpg",
+    "region": "Tokio",
+    "lat": 36.2,
+    "lng": 139.8,
+    "zitat": "Klingt vernünftig😂"
   },
   {
     "iso": "JPN",
@@ -51,7 +71,11 @@
     "scoville": "ca. 2.000 SHU",
     "herstellung": "Japanische Gewürzmischung auf Chilibasis (66 % Chili), unter anderem mit japanischem Bergpfeffer.",
     "verwendung": "Als Topping für Nudeln, Reis, Suppen oder Gegrilltes gestreut.",
-    "bild": "images/jpn-redcap-small.jpg"
+    "bild": "images/jpn-redcap-small.jpg",
+    "region": "Osaka",
+    "lat": 33.8,
+    "lng": 134.5,
+    "zitat": "Ja häng den ganzen Tag schon an meinem neuen Telefax😂😅"
   },
   {
     "iso": "IDN",
@@ -60,7 +84,11 @@
     "scoville": "ca. 1.000–2.500 SHU",
     "herstellung": "Sambal wird aus roten Chilischoten, Zwiebeln, Zucker, Essig und Salz hergestellt. Die Zutaten werden fein gemahlen und zu einer haltbaren Paste eingekocht.",
     "verwendung": "Passt als scharfe Beilage zu Reis, Fleisch, Eiern oder Brot.",
-    "bild": "images/idn-sambal-brandal.jpg"
+    "bild": "images/idn-sambal-brandal.jpg",
+    "region": "Bali",
+    "lat": -8.41,
+    "lng": 115.19,
+    "zitat": "Ne aber echt wohnen die in Bali oder machen die dort auch Urlaub?"
   },
   {
     "iso": "IDN",
@@ -69,7 +97,11 @@
     "scoville": "ca. 1.000–5.000 SHU",
     "herstellung": "Sambal aus zerstoßenen roten Chilischoten, haltbar abgefüllt. Rezeptur und Schärfe variieren je nach Hersteller.",
     "verwendung": "Als Würzsauce zu Reisgerichten, Nudeln, gebratenem Fleisch oder als Dip zu Snacks.",
-    "bild": "images/idn-sambal-diamond.jpg"
+    "bild": "images/idn-sambal-diamond.jpg",
+    "region": "Jakarta",
+    "lat": -6.21,
+    "lng": 106.85,
+    "zitat": "Okaaay jetzt bin aber ganz schön gespannt😂"
   },
   {
     "iso": "THA",
@@ -78,7 +110,11 @@
     "scoville": "ca. 1.000–5.000 SHU",
     "herstellung": "Geröstete Chilis, Schalotten, Knoblauch, getrocknete Garnelen, Tamarinde, Zucker und Öl werden zu einer süß-scharfen Chili-Paste (Nam Prik Pao) verkocht.",
     "verwendung": "Wird als Basis für Tom Yum, Nudelgerichte, Dippsaucen und Reisgerichte verwendet.",
-    "bild": "images/tha-maepranom.jpg"
+    "bild": "images/tha-maepranom.jpg",
+    "region": "Bangkok",
+    "lat": 13.5,
+    "lng": 100.6,
+    "zitat": "Da hat aber einer wirklich alles probiert😂"
   },
   {
     "iso": "MEX",
@@ -87,7 +123,11 @@
     "scoville": "ca. 1.000–2.000 SHU",
     "herstellung": "Hergestellt aus Wasser, Árbol- und Pequin-Paprika, Salz, Essig, Knoblauchpulver, Gewürzen und Xanthangummi in Mexiko.",
     "verwendung": "Wenige Tropfen zum Würzen von Eiern, Tacos, Suppen und anderen Gerichten verwenden.",
-    "bild": "images/mex-cholula-original.jpg"
+    "bild": "images/mex-cholula-original.jpg",
+    "region": "Jalisco",
+    "lat": 20.66,
+    "lng": -103.5,
+    "zitat": "Dann bin ich ja sogar früher da als du. Sitze im Mex 12😂"
   },
   {
     "iso": "MEX",
@@ -96,7 +136,11 @@
     "scoville": "ca. 1.000–2.000 SHU",
     "herstellung": "Hergestellt aus Wasser, Chipotle-Paprika, Salz, Essig, Gewürzen und Xanthangummi in Mexiko.",
     "verwendung": "Wenige Tropfen zum Würzen von Tacos, Eintöpfen und gegrilltem Fleisch verwenden.",
-    "bild": "images/mex-cholula-chipotle.jpg"
+    "bild": "images/mex-cholula-chipotle.jpg",
+    "region": "Mexiko-Stadt",
+    "lat": 18.9,
+    "lng": -98.2,
+    "zitat": "Ich mag Autos vorallem ein eigenes"
   },
   {
     "iso": "MEX",
@@ -105,7 +149,11 @@
     "scoville": "ca. 1.000–2.000 SHU",
     "herstellung": "Gefertigt aus Guajillo-, Árbol- und Pequin-Chilischoten, Paprika, Zucker, getrockneten Tomaten, natürlichem Limettenaroma und Zitronensäure.",
     "verwendung": "Wenige Tropfen zum Würzen von Tacos, Burritos, Eiern, Suppen und Grillgemüse verwenden.",
-    "bild": "images/mex-cholula-chili-lime.jpg"
+    "bild": "images/mex-cholula-chili-lime.jpg",
+    "region": "Monterrey",
+    "lat": 25.8,
+    "lng": -100.5,
+    "zitat": "Ja eben scheiß Deutsche Bahn😂"
   },
   {
     "iso": "TUR",
@@ -114,7 +162,11 @@
     "scoville": "ca. 500–2.000 SHU",
     "herstellung": "Grüne Chilis, meist Jalapeño, werden mit Essig, Salz, Knoblauch und Gewürzen fein gemahlen und als fertige Sauce in Flaschen abgefüllt.",
     "verwendung": "Zum Würzen von Fleisch, Eiern, Wraps und als Tischsauce.",
-    "bild": "images/tur-melis-jalapeno.jpg"
+    "bild": "images/tur-melis-jalapeno.jpg",
+    "region": "Istanbul",
+    "lat": 41.01,
+    "lng": 28.98,
+    "zitat": "Den Döner würde ich heizen am Bahnhof glaub der kommt dreckig"
   },
   {
     "iso": "USA",
@@ -123,7 +175,11 @@
     "scoville": "ca. 1.000–2.500 SHU",
     "herstellung": "Fertige Tafelsauce auf Basis von grünen Jalapeño-Chilis, gemahlen und mit Essig, Salz sowie Gewürzen zu einer dünnflüssigen Würzsauce verarbeitet und abgefüllt.",
     "verwendung": "Als milde Tischsauce für Tacos, Burger, Eier, Pizza oder Snacks zum Dippen.",
-    "bild": "images/usa-ab-jalapeno.jpg"
+    "bild": "images/usa-ab-jalapeno.jpg",
+    "region": "Kalifornien",
+    "lat": 35.0,
+    "lng": -119.0,
+    "zitat": "Guten Morgen bin gerade aufgewacht und ganz zerknautscht😂"
   },
   {
     "iso": "USA",
@@ -132,7 +188,11 @@
     "scoville": "ca. 25.000 SHU",
     "herstellung": "Chili-Sauce auf Essigbasis aus dem Angry Birds 5er-Set „Delightfully Destructive Hot Sauces“.",
     "verwendung": "Sparsam über Speisen geben, etwa zu Eiern, Nudeln oder Grillfleisch, um sie scharf abzuschmecken.",
-    "bild": "images/usa-ab-extra-hot.jpg"
+    "bild": "images/usa-ab-extra-hot.jpg",
+    "region": "New York",
+    "lat": 41.5,
+    "lng": -74.5,
+    "zitat": "Ja das BIP wächst ja nicht von alleine"
   },
   {
     "iso": "USA",
@@ -141,7 +201,11 @@
     "scoville": "ca. 10.000–30.000 SHU",
     "herstellung": "Sauce aus roten Habanero-Chilis mit Essig, Salz und Gewürzen.",
     "verwendung": "Als scharfe Würzsauce tropfenweise zu Tacos, Eiern, Fleisch, Pizza und Marinaden verwenden.",
-    "bild": "images/usa-ab-rojo-habanero.jpg"
+    "bild": "images/usa-ab-rojo-habanero.jpg",
+    "region": "Florida",
+    "lat": 27.2,
+    "lng": -81.5,
+    "zitat": "Du bist mir auch ein ein Astro TV😂"
   },
   {
     "iso": "USA",
@@ -150,7 +214,11 @@
     "scoville": "ca. 1.000–5.000 SHU",
     "herstellung": "Hergestellt aus pürierten Paprika, Essig, Salz und Gewürzen.",
     "verwendung": "Zum Würzen von Eiern, Tacos, Sandwiches oder Suppen.",
-    "bild": "images/usa-ab-white.jpg"
+    "bild": "images/usa-ab-white.jpg",
+    "region": "Chicago",
+    "lat": 42.2,
+    "lng": -88.5,
+    "zitat": "Frag mal Chat Gpt der macht dir auch eine Traumdeutung😂"
   },
   {
     "iso": "USA",
@@ -159,7 +227,11 @@
     "scoville": "ca. 100.000–250.000 SHU",
     "herstellung": "Sauce aus Carolina-Reaper-Chilis, Knoblauch, Rapsöl, Wasser, destilliertem Weißweinessig, Limettensaft, granuliertem Knoblauch, Senf, Chili und Salz.",
     "verwendung": "Als scharfe Hot Sauce zu Pizza, Wings, Burritos, Nudeln, Marinaden und Sandwiches.",
-    "bild": "images/usa-ab-garlic-reaper.jpg"
+    "bild": "images/usa-ab-garlic-reaper.jpg",
+    "region": "Texas",
+    "lat": 31.0,
+    "lng": -99.0,
+    "zitat": "Aber gut ich bin natürlich auch die größte Schnapsschildkröte😂"
   },
   {
     "iso": "TUR",
@@ -168,7 +240,11 @@
     "scoville": "ca. 500–2.000 SHU",
     "herstellung": "Verzehrfertige türkische Chilisoße aus Wasser, Chilipaprikapüree (ca. 17,5 %) und Tomatenpüree, Essig, Salz und Zwiebelpulver, eingedickt mit modifizierter Stärke und Xanthangummi, konserviert mit Natriumbenzoat. Hergestellt von Tat Gıda in der Türkei.",
     "verwendung": "Zu Kebab, Dürüm, Burgern und gebratenem Fleisch oder als Dip zum Würzen verwenden.",
-    "bild": "images/tur-tat-aci-sos.jpg"
+    "bild": "images/tur-tat-aci-sos.jpg",
+    "region": "Ankara",
+    "lat": 39.93,
+    "lng": 33.2,
+    "zitat": "Der Döner Laden geht gar nicht"
   },
   {
     "iso": "IRN",
@@ -177,7 +253,11 @@
     "scoville": "ca. 3.000 SHU",
     "herstellung": "Fertigsoße auf Basis roter Jalapeño-Chilis, mit Essig, Wasser und Salz püriert und abgefüllt.",
     "verwendung": "Als scharfe Würzsoße zu Reis-, Fleisch- und Sandwichgerichten oder zum Nachwürzen.",
-    "bild": "images/irn-sahar-jalapeno.jpg"
+    "bild": "images/irn-sahar-jalapeno.jpg",
+    "region": "Teheran",
+    "lat": 35.69,
+    "lng": 51.39,
+    "zitat": "Jedes Jahr ein neuer Hut"
   },
   {
     "iso": "SAU",
@@ -186,7 +266,11 @@
     "scoville": "ca. 2.000–3.000 SHU",
     "herstellung": "Essigbasierte, verzehrfertige Chilisoße im Louisiana-Stil (Shatta) aus roten Chilipaprika, Maisessig, Wasser und Salz, eingedickt mit Xanthangummi.",
     "verwendung": "Zu Falafel, Reisgerichten und gebratenem Fleisch als scharfe Würzsoße verwenden.",
-    "bild": "images/sau-rana-hot-sauce.jpg"
+    "bild": "images/sau-rana-hot-sauce.jpg",
+    "region": "Riad",
+    "lat": 24.71,
+    "lng": 46.68,
+    "zitat": "Ob jemals jemand so viel bei Yormas ausgegeben hat😂"
   },
   {
     "iso": "GBR",
@@ -195,7 +279,11 @@
     "scoville": "ca. 25.000–60.000 SHU",
     "herstellung": "Die Sauce wird in Großbritannien für Grace Foods UK nach karibisch inspirierter Rezeptur hergestellt. Den Großteil bildet eine Peperonipaste aus Habanero, Scotch Bonnet und Bhut Jolokia, ergänzt durch Wasser, Essigsäure, Salz, Zwiebel- und Knoblauchpulver, Senf und modifizierte Maisstärke.",
     "verwendung": "Sie dient als sehr scharfe Würzsauce zu Fleisch, Hähnchen, Fisch und Gemüse oder als Dip.",
-    "bild": "images/gbr-encona-exxxtra-hot.jpg"
+    "bild": "images/gbr-encona-exxxtra-hot.jpg",
+    "region": "London",
+    "lat": 51.51,
+    "lng": -0.13,
+    "zitat": "Auch aufjedenfall ein Highlight sind die Briefmarken😂"
   },
   {
     "iso": "THA",
@@ -204,7 +292,11 @@
     "scoville": "ca. 1.000–2.000 SHU",
     "herstellung": "Die Sauce wird in Bangkok aus Chilipaste, rotem Chili, Cayenne-Pfeffer, Knoblauch, Zucker, Essig und Sesam hergestellt.",
     "verwendung": "Sie dient als Dip für Sukiyaki, Hot Pot und gegrilltes Fleisch, etwa koreanisches BBQ.",
-    "bild": "images/tha-zab-mike-suki.jpg"
+    "bild": "images/tha-zab-mike-suki.jpg",
+    "region": "Chiang Mai",
+    "lat": 18.8,
+    "lng": 99.0,
+    "zitat": "Ja klingt nach eine Plan😂"
   },
   {
     "iso": "CHN",
@@ -213,7 +305,11 @@
     "scoville": "ca. 500 SHU",
     "herstellung": "Weißer Rettich wird in Stücke geschnitten, mit Salz eingelegt und anschließend mit Chili, Gewürzen und etwas Zucker würzig abgeschmeckt.",
     "verwendung": "Als scharfer Snack für zwischendurch oder als Beilage zu Reis und Nudeln.",
-    "bild": "images/chn-fengwei-luobo.jpg"
+    "bild": "images/chn-fengwei-luobo.jpg",
+    "region": "Sichuan",
+    "lat": 31.8,
+    "lng": 103.5,
+    "zitat": "Ja jeder ist halt einzigartig😂"
   },
   {
     "iso": "TUR",
@@ -222,6 +318,10 @@
     "scoville": "ca. 40.000 SHU",
     "herstellung": "Getrocknete scharfe Paprika- bzw. Chilischoten werden gemahlen, geschrotet und als Flocken abgefüllt. Die Schärfe variiert je nach Ernte und Sorte.",
     "verwendung": "Zum Würzen und Schärfen von Fleisch, Eiern, Suppen und Dips.",
-    "bild": "images/tur-ezogelin-pul-biber.jpg"
+    "bild": "images/tur-ezogelin-pul-biber.jpg",
+    "region": "Gaziantep",
+    "lat": 37.3,
+    "lng": 38.0,
+    "zitat": "Ja ich meins ernst die Woche ist Schluss mit Lustig"
   }
 ]

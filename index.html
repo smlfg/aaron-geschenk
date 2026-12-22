@@ -741,6 +741,26 @@
     .info-card .bild-card.aaron { float: none; width: 100%; margin: 0 0 0.6rem; }
     .info-card .bild-card.aaron img { max-height: 42vh; }
 
+    /* Aarons Zitat pro Soße */
+    .quote-card {
+      border-left: 3px solid var(--accent2);
+      background: linear-gradient(135deg, rgba(255,209,102,0.08), rgba(255,79,163,0.05));
+    }
+    .quote-card blockquote {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.42;
+      font-style: italic;
+      color: var(--text);
+    }
+    .quote-card figcaption {
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent2);
+    }
+
     /* ---------- Ladeanzeige ---------- */
     #loading {
       position: fixed;
@@ -1530,7 +1550,8 @@
 
       var infoItems = '';
       if (s.land || current.land) {
-        infoItems += '<li><strong>Land</strong>' + esc(s.land || current.land) + '</li>';
+        var landTxt = (s.land || current.land) + (s.region ? ' · ' + s.region : '');
+        infoItems += '<li><strong>Ort</strong>' + esc(landTxt) + '</li>';
       }
       if (s.herstellung) {
         infoItems += '<li><strong>Herstellung</strong>' + esc(s.herstellung) + '</li>';
@@ -1555,10 +1576,15 @@
           art.classList.remove('sauce-enter');
         }, { once: true });
       }
+      var quoteHtml = s.zitat
+        ? '<figure class="block quote-card"><h3>Aaron-Zitat</h3><blockquote>„' +
+            esc(s.zitat) + '“</blockquote><figcaption>– Aaron (aus dem Chat)</figcaption></figure>'
+        : '';
       art.innerHTML =
         '<div class="focus-grid">' +
           '<section class="block info-card">' + imgHtml + '<h3>Info</h3><ul>' + infoItems + '</ul></section>' +
         '</div>' +
+        quoteHtml +
         '<section class="block use-card"><h3>Verwendung &amp; Zweck</h3><p>' +
           esc(s.verwendung || '') + '</p></section>';
 
@@ -2172,12 +2198,72 @@
       renderSheet(primary, p.NAME || primary);
     }
 
+    var saucePins = [];
+
+    function buildSaucePins() {
+      saucePins = [];
+      for (var iso in byIso) {
+        if (!Object.prototype.hasOwnProperty.call(byIso, iso)) continue;
+        var list = byIso[iso];
+        for (var i = 0; i < list.length; i++) {
+          var s = list[i];
+          if (typeof s.lat === 'number' && typeof s.lng === 'number') {
+            saucePins.push({
+              lat: s.lat,
+              lng: s.lng,
+              iso: iso,
+              idx: i,
+              name: s.name,
+              land: s.land || iso,
+              region: s.region || '',
+              scoville: s.scoville || '',
+              color: '#ffd166'
+            });
+          }
+        }
+      }
+    }
+
+    function openPin(pin) {
+      if (!pin || !byIso[pin.iso]) return;
+      lastPolygonClick = Date.now();
+      hideHint();
+      rippleAt(pin.lat, pin.lng);
+      if (globe) {
+        var cam = globe.pointOfView() || {};
+        globe.pointOfView({
+          lat: pin.lat,
+          lng: pin.lng,
+          altitude: cam.altitude || 1.5
+        }, REDUCED_MOTION ? 0 : 800);
+      }
+      renderSheet(pin.iso, pin.land, pin.idx);
+    }
+
+    function nearestPin(lat, lng, maxDeg) {
+      var best = null;
+      var bestD2 = maxDeg * maxDeg;
+      for (var i = 0; i < saucePins.length; i++) {
+        var p = saucePins[i];
+        var dLat = p.lat - lat;
+        var dLng = p.lng - lng;
+        var d2 = dLat * dLat + dLng * dLng;
+        if (d2 < bestD2) {
+          bestD2 = d2;
+          best = p;
+        }
+      }
+      return best;
+    }
+
     function handleTapAt(clientX, clientY) {
       if (!globe) return;
       var el = document.getElementById('globe');
       var rect = el.getBoundingClientRect();
       var coords = globe.toGlobeCoords(clientX - rect.left, clientY - rect.top);
       if (!coords) return;
+      var pin = nearestPin(coords.lat, coords.lng, 4.5);
+      if (pin) { openPin(pin); return; }
       var feature = featureAt(coords.lat, coords.lng);
       if (feature) openFeature(feature);
     }
@@ -2209,6 +2295,7 @@
       loadAaronVerkauf()
     ]).then(function (res) {
       indexSauces(res[0]);
+      buildSaucePins();
       buildSauceList();
       var geo = res[1];
       worldFeatures = geo.features || [];
@@ -2233,6 +2320,23 @@
         .ringMaxRadius(3.6)
         .ringPropagationSpeed(4.5)
         .ringRepeatPeriod(function () { return 0; })
+        .pointsData(saucePins)
+        .pointLat('lat')
+        .pointLng('lng')
+        .pointAltitude(0.042)
+        .pointRadius(0.65)
+        .pointColor(function () { return '#ffd166'; })
+        .pointLabel(function (p) {
+          var place = p.region ? (p.land + ' · ' + p.region) : p.land;
+          return '<div style="background:rgba(10,12,17,.92);border:1px solid rgba(255,209,102,.35);' +
+                 'border-radius:.6rem;padding:.3rem .5rem;font-size:12px;color:#f2f4f8;white-space:nowrap">' +
+                 '<b>' + esc(p.name) + '</b><br>' +
+                 '<span style="color:#ffd166">' + esc(place) +
+                 (p.scoville ? ' · ' + esc(p.scoville) : '') + '</span></div>';
+        })
+        .onPointClick(function (p) {
+          openPin(p);
+        })
         .polygonLabel(function (d) {
           var p = d.properties || {};
           var primary = buildAlias(p);
