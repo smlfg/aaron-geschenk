@@ -27,9 +27,6 @@ Interaktiver 3D-Globus mit scharfen Soßen – eine statische Webseite für Aaro
   persönlicher Text hinein (mehrzeilig erlaubt); solange er leer ist, wird kein
   Textabsatz angezeigt. ESC/Enter schließen den Auftakt, Auto-Rotation pausiert
   so lange.
-- **Schärfe-Filter:** Chips „Alle · Mild · Mittel · Scharf“ in der Kopfzeile filtern
-  die hervorgehobenen Länder und die Soßen im Fokus. Einordnung über die obere
-  SHU-Grenze: Mild bis 5.000, Mittel bis 30.000, Scharf darüber.
 - **Hervorhebung:** Länder mit Soßen werden orange eingefärbt, beim Hover gelb.
   Ein Hover-Label zeigt Land und Anzahl der Soßen.
 - **Soßen-Fokus (Handy zuerst):** Klick auf ein Land öffnet die Soße im Fokus –
@@ -37,12 +34,44 @@ Interaktiver 3D-Globus mit scharfen Soßen – eine statische Webseite für Aaro
   **Verwendung & Zweck**. Gibt es mehrere Soßen im Land, schaltet man oben per
   Chips oder Wischen zwischen ihnen um. Der Globus dreht sich zum gewählten Land.
   Auf dem Handy ist der Fokus eine Vollbild-Ansicht mit Zurück-Pfeil, auf Desktop
-  ein Panel an der Seite. Direktlink auf ein Land: `index.html#MEX`.
+  ein Panel an der Seite. Direktlinks: siehe Abschnitt „Direktlinks“ unten.
 - **Mobil:** Touch-fähig, Inhalt scrollt im Fokus, Wischen wechselt zwischen Soßen
-  desselben Landes.
+  desselben Landes. Unter 480 px stehen Bild und Info untereinander, alle
+  Tapziele sind mindestens 44 px hoch.
+- **Liste:** Der Button „Liste“ in der Kopfzeile öffnet eine einfache Liste
+  aller Soßen mit Mini-Produktfoto, Name, Land und Scoville als Alternative
+  zum Globus – bei 25 Einträgen ohne Suche. Die Auswahl einer Soße fokussiert das
+  Land auf dem Globus und öffnet die Soße im Fokus; ESC schließt die Liste wieder.
+- **Reduced Motion:** Bei `prefers-reduced-motion: reduce` startet die
+  Auto-Rotation nicht, die Kamera fährt ohne Animation zum Land, und die
+  Übergänge von Intro, Soßen-Fokus und Hover-Label sind abgeschaltet.
 - **Auto-Rotation:** Der Globus dreht sich automatisch; beim Ziehen mit dem Finger
   pausiert die Rotation und läuft danach weiter.
 - Nur statische Dateien, keine Build-Schritte; Hosting oder ein einfacher Statik-Server genügt.
+
+## Direktlinks
+
+Die Seite kann über einen Hash in der URL direkt eine Soße öffnen. Beim
+Wechseln zwischen Soßen wird der Hash automatisch auf den Slug der aktuellen
+Soße aktualisiert, beim Schließen des Fokus wird er entfernt. Ein unbekannter
+Hash wird ignoriert. Auflösungsreihenfolge: exakter Slug, eindeutiger
+Token-Alias, `#<ISO3>`, `#<ISO3>-<n>`.
+
+- `index.html#MEX` – erstes Element eines Landes (Auftakt wird wie bisher gezeigt).
+- `index.html#MEX-2` – zweites Element des Landes in `sauces.json`-Reihenfolge
+  (1-basiert; hier „Cholula Chipotle Hot Sauce“).
+- `index.html#cholula-chipotle-hot-sauce` – Slug aus dem Soßennamen
+  (Kleinbuchstaben, Umlaute/Diakritika entfernt, ß → ss, alles außer
+  `[a-z0-9]` wird zu `-`). Bei Namensgleichheit nach dieser Umwandlung wird
+  ein Suffix `-2`, `-3`, … angehängt.
+- `index.html#chipotle` – Token-Alias: Gehört ein Wort aus einem Slug genau
+  einer Soße, öffnet `#<token>` diese Soße (hier eindeutig „Cholula Chipotle
+  Hot Sauce“). Mehrdeutige Tokens (z. B. `hot`, `sauce`, `jalapeno`) bekommen
+  keinen Alias.
+
+Soßen-Hashes (`#<slug>`, `#<token>`, `#MEX-2`) überspringen den Auftakt und
+zeigen die Soße direkt; der reine Land-Hash (`#MEX`) behält das bisherige
+Verhalten inkl. Auftakt.
 
 ## Datenformat `sauces.json`
 Array von Objekten:

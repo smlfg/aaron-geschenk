@@ -118,6 +118,150 @@
     }
     #sheetScovTotal[hidden] { display: none; }
     #sheetScovTotal strong { color: var(--accent2); font-weight: 650; }
+    /* ---------- Liste (Alternative zum Globus) ---------- */
+    #sauce-list-btn {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      width: fit-content;
+      margin: 0.55rem auto 0;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(11,13,18,0.55);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    #sauce-list-btn:hover { background: rgba(255,255,255,0.12); }
+    #sauce-list-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+    #sauce-list {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      background: rgba(7,9,13,0.72);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    #sauce-list[hidden] { display: none; }
+    .sauce-list-panel {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .sauce-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.85rem 0.9rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    .sauce-list-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.28;
+    }
+    #sauce-list-close {
+      flex: 0 0 auto;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    #sauce-list-close:hover { background: rgba(255,255,255,0.14); }
+    #sauce-list-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .sauce-list-item {
+      width: 100%;
+      min-height: 3.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      padding: 0.55rem 0.8rem;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    .sauce-list-item:hover { background: rgba(255,255,255,0.06); }
+    .sauce-list-thumb {
+      flex: 0 0 auto;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.55rem;
+      background: #e8e5de;
+      object-fit: contain;
+      display: block;
+    }
+    .sauce-list-thumb--ph {
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: radial-gradient(circle at 50% 35%, rgba(255,90,31,0.3), rgba(21,26,36,0.95) 70%);
+    }
+    .sauce-list-text { min-width: 0; flex: 1 1 auto; }
+    .sauce-list-name {
+      display: block;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .sauce-list-meta {
+      display: block;
+      margin-top: 0.1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    #sauce-list-close:focus-visible,
+    .sauce-list-item:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+    @media (min-width: 900px) {
+      #sauce-list {
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+      }
+      .sauce-list-panel {
+        width: 100%;
+        max-width: 32rem;
+        height: auto;
+        max-height: min(44rem, calc(100vh - 2.5rem));
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      }
+    }
     /* ---------- Hover-Label ---------- */
     #label {
       position: fixed;
@@ -367,6 +511,8 @@
       .bild-card img { max-height: 24vh; }
       #close { width: 2.75rem; height: 2.75rem; }
       .chip { min-height: 2.75rem; padding: 0.5rem 0.85rem; }
+      .sauce-list-head { padding-top: calc(0.85rem + env(safe-area-inset-top, 0)); }
+      #sauce-list-items { padding-bottom: env(safe-area-inset-bottom, 0); }
     }
 
     /* Desktop: Panel an der Seite */
@@ -564,6 +710,7 @@
     <p>Eine Welt voller scharfer Soßen</p>
     <span class="legend"><span class="dot"></span> Länder mit Soßen</span>
     <span class="scov-total" id="scoville-total" hidden></span>
+    <button id="sauce-list-btn" type="button" aria-haspopup="dialog" aria-controls="sauce-list">Liste</button>
   </header>
 
   <div id="label" aria-hidden="true"></div>
@@ -584,6 +731,16 @@
     <div id="pager" hidden></div>
     <div id="cards"></div>
   </aside>
+
+  <div id="sauce-list" role="dialog" aria-modal="true" aria-labelledby="sauce-list-title" hidden>
+    <div class="sauce-list-panel">
+      <div class="sauce-list-head">
+        <h2 id="sauce-list-title">Liste</h2>
+        <button id="sauce-list-close" type="button" aria-label="Liste schließen">✕</button>
+      </div>
+      <ul id="sauce-list-items"></ul>
+    </div>
+  </div>
 
   <div id="hint">Ziehen zum Drehen · Klick auf ein Land</div>
 
@@ -635,6 +792,10 @@
     var introTitle = document.getElementById('introTitle');
     var introText = document.getElementById('introText');
     var introBtn = document.getElementById('introBtn');
+    var sauceListEl = document.getElementById('sauce-list');
+    var sauceListBtn = document.getElementById('sauce-list-btn');
+    var sauceListCloseBtn = document.getElementById('sauce-list-close');
+    var sauceListItemsEl = document.getElementById('sauce-list-items');
 
     var allSauces = [];
     var sauces = [];
@@ -655,6 +816,11 @@
     var introOpen = false;
     var introTimer = 0;
     var introReturnFocus = null;
+
+    // Listen-Zustand; sheetReturnFocus wird nur beim Öffnen aus der
+    // Liste gesetzt (closeSheet gibt den Fokus dann dorthin zurück).
+    var sauceListOpen = false;
+    var sheetReturnFocus = null;
 
     // ---------------------------------------------------------------
     // Saucen laden
@@ -1054,6 +1220,7 @@
         introShown = true;
         if (introOpen) closeIntro();
       }
+      if (sauceListOpen) closeSauceList(false);
       hideHint();
       renderSheet(entry.iso, land, entry.idx);
       return true;
@@ -1062,7 +1229,12 @@
     function closeSheet() {
       clearHash();
       sheet.classList.remove('open');
-      if (orbit && !REDUCED_MOTION) orbit.autoRotate = true;
+      if (orbit && !REDUCED_MOTION && !sauceListOpen) orbit.autoRotate = true;
+      var back = sheetReturnFocus;
+      sheetReturnFocus = null;
+      if (back && document.contains(back) && typeof back.focus === 'function') {
+        back.focus();
+      }
       window.setTimeout(function () {
         if (!sheet.classList.contains('open')) sheet.hidden = true;
       }, 340);
@@ -1070,8 +1242,9 @@
 
     closeBtn.addEventListener('click', closeSheet);
     document.addEventListener('keydown', function (e) {
-      // Solange der Auftakt offen ist, hat er Vorrang (ESC schließt nur ihn).
-      if (introOpen) return;
+      // Solange der Auftakt oder die Liste offen ist, haben sie Vorrang
+      // (ESC schließt nur sie, Pfeiltasten wechseln hier keine Soße).
+      if (introOpen || sauceListOpen) return;
       if (e.key === 'Escape') closeSheet();
       if (!sheet.classList.contains('open') || current.list.length < 2) return;
       if (e.key === 'ArrowRight') selectSauce(current.idx + 1);
@@ -1167,12 +1340,136 @@
     });
 
     // Fokusfalle: Fokus, der das Overlay verlassen will, wird zurückgeholt.
+    // (Nicht in die Liste eingreifen, falls beide Dialoge offen sind.)
     document.addEventListener('focusin', function (e) {
-      if (introOpen && !introEl.contains(e.target)) introBtn.focus();
+      if (introOpen && !sauceListOpen && !introEl.contains(e.target)) introBtn.focus();
     });
 
     setupIntro();
     introBtn.addEventListener('click', closeIntro);
+
+    // ---------------------------------------------------------------
+    // Liste (vollwertige Alternative zum Globus; bei 25 Soßen ohne Suche)
+    // ---------------------------------------------------------------
+    function closeSauceList(returnFocus) {
+      if (!sauceListOpen) return;
+      sauceListOpen = false;
+      sauceListEl.hidden = true;
+      if (orbit && !REDUCED_MOTION && !sheet.classList.contains('open')) {
+        orbit.autoRotate = true;
+      }
+      if (returnFocus !== false && sauceListBtn && document.contains(sauceListBtn)) {
+        sauceListBtn.focus();
+      }
+    }
+
+    function openSauceList() {
+      if (introOpen) return; // Auftakt hat Vorrang
+      sauceListOpen = true;
+      sauceListEl.hidden = false;
+      if (orbit) orbit.autoRotate = false;
+      sauceListCloseBtn.focus();
+    }
+
+    function openSauceFromList(sauce) {
+      var iso = String((sauce && sauce.iso) || '').toUpperCase();
+      var list = byIso[iso] || [];
+      var idx = list.indexOf(sauce);
+      if (idx < 0) idx = 0;
+      var feature = null;
+      for (var i = 0; i < worldFeatures.length; i++) {
+        var primary = buildAlias(worldFeatures[i].properties || {});
+        if (primary && (primary === iso || isoAlias[iso] === primary)) {
+          feature = worldFeatures[i];
+          break;
+        }
+      }
+      // Dialog ohne Fokus-Rückgabe schließen: renderSheet fokussiert #close,
+      // closeSheet gibt den Fokus später an den Listen-Button zurück.
+      closeSauceList(false);
+      sheetReturnFocus = sauceListBtn;
+      if (feature) focusCountry(feature);
+      hideHint();
+      renderSheet(iso, (sauce && sauce.land) || iso, idx);
+    }
+
+    function buildSauceList() {
+      sauceListItemsEl.innerHTML = '';
+      allSauces.forEach(function (s) {
+        var li = document.createElement('li');
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sauce-list-item';
+        var meta = [s.land, s.scoville].filter(function (v) { return !!v; }).join(' · ');
+        var thumb = s.bild
+          ? '<img class="sauce-list-thumb" src="' + esc(s.bild) +
+            '" alt="" loading="lazy" decoding="async">'
+          : '<span class="sauce-list-thumb sauce-list-thumb--ph" aria-hidden="true">🌶️</span>';
+        btn.innerHTML = thumb +
+          '<span class="sauce-list-text"><strong class="sauce-list-name">' + esc(s.name || '') +
+          '</strong>' + (meta ? '<span class="sauce-list-meta">' + esc(meta) + '</span>' : '') +
+          '</span>';
+        var thumbImg = btn.querySelector('img.sauce-list-thumb');
+        if (thumbImg) {
+          thumbImg.addEventListener('error', function () {
+            thumbImg.outerHTML =
+              '<span class="sauce-list-thumb sauce-list-thumb--ph" aria-hidden="true">🌶️</span>';
+          });
+        }
+        btn.addEventListener('click', function () { openSauceFromList(s); });
+        li.appendChild(btn);
+        sauceListItemsEl.appendChild(li);
+      });
+    }
+
+    function sauceListFocusables() {
+      var els = sauceListEl.querySelectorAll('button:not([disabled])');
+      var out = [];
+      Array.prototype.forEach.call(els, function (el) {
+        if (el.offsetParent !== null || el === document.activeElement) out.push(el);
+      });
+      return out;
+    }
+
+    sauceListBtn.addEventListener('click', openSauceList);
+    sauceListCloseBtn.addEventListener('click', function () { closeSauceList(true); });
+
+    // ESC schließt die Liste, Tab bleibt im Dialog (Fokusfalle wie beim Intro).
+    document.addEventListener('keydown', function (e) {
+      if (!sauceListOpen) return;
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeSauceList(true);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var focusables = sauceListFocusables();
+      if (!focusables.length) {
+        e.preventDefault();
+        return;
+      }
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !sauceListEl.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !sauceListEl.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Fokus, der den Dialog verlassen will, wird auf den Schließen-Button zurückgeholt.
+    document.addEventListener('focusin', function (e) {
+      if (sauceListOpen && !introOpen && !sauceListEl.contains(e.target)) {
+        sauceListCloseBtn.focus();
+      }
+    });
+
+    buildSauceList();
 
     // Wischen über den Inhalt wechselt zwischen Soßen desselben Landes
     var touchX = 0, touchY = 0;
@@ -1339,6 +1636,7 @@
       })
     ]).then(function (res) {
       indexSauces(res[0]);
+      buildSauceList();
       var geo = res[1];
       worldFeatures = geo.features || [];
 
