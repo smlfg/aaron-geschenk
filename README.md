@@ -1,6 +1,6 @@
 # Für Aaron – 30
 
-Interaktiver 3D-Globus mit scharfen Soßen – eine statische Webseite für Aaron zum 30. Geburtstag.
+Digitales Info- und Kochbuch zu Aarons 25 echten scharfen Soßen aus 11 Ländern – als interaktiver 3D-Globus zum 30. Geburtstag.
 
 ## Inhalt
 - `index.html` – deutschsprachige Seite mit Titel „Für Aaron – 30“ und interaktivem 3D-Globus.
@@ -34,10 +34,12 @@ Interaktiver 3D-Globus mit scharfen Soßen – eine statische Webseite für Aaro
   Begriffe sind Insider-Andeutungen, keine Anleitung.
 - **Hervorhebung:** Länder mit Soßen werden orange eingefärbt, beim Hover gelb.
   Ein Hover-Label zeigt Land und Anzahl der Soßen.
-- **Soßen-Fokus (Handy zuerst):** Klick auf ein Land öffnet die Soße im Fokus –
-  oben **Bild** und **Info** (Land, Schärfe, Herstellung) nebeneinander, darunter
-  **Verwendung & Zweck**. Gibt es mehrere Soßen im Land, schaltet man oben per
-  Chips oder Wischen zwischen ihnen um. Der Globus dreht sich zum gewählten Land.
+- **Soßen-Fokus (Handy zuerst):** Klick auf ein Land oder einen Einzel-Pin öffnet die Soße im Fokus –
+  oben **Bild** und **Info** (Ort, Herstellung), darunter **Verwendung & Zweck**,
+  eine **Schärfe & Dosierung**-Kachel (logarithmische Skala von Mild bis Brutal,
+  Dosierempfehlung und SHU-Erklärung) sowie dezent darunter ein **Aaron-Zitat**.
+  Gibt es mehrere Soßen im Land, schaltet man oben per Chips oder Wischen zwischen
+  ihnen um. Der Globus dreht sich zum gewählten Land/Pin.
   Auf dem Handy ist der Fokus eine Vollbild-Ansicht mit Zurück-Pfeil, auf Desktop
   ein Panel an der Seite. Direktlinks: siehe Abschnitt „Direktlinks“ unten.
 - **Mobil:** Touch-fähig, Inhalt scrollt im Fokus, Wischen wechselt zwischen Soßen
@@ -88,7 +90,11 @@ Array von Objekten:
       "scoville": "ca. 1.000–2.000 SHU",
       "herstellung": "…",
       "verwendung": "…",
-      "bild": null            // optional: Pfad oder URL eines Bildes
+      "bild": null,           // optional: Pfad oder URL eines Bildes
+      "region": "Mexiko-Stadt",
+      "lat": 18.9,            // Pin-Breitengrad (-90..90)
+      "lng": -98.2,           // Pin-Längengrad (-180..180)
+      "zitat": "…"            // kurzes Aaron-Zitat aus dem Chat
     }
 
 Die Datei enthält 25 Einträge aus 11 Ländern (23 Soßen, 1 Snack, 1 Gewürzflocken) – keine Platzhalter. Ein Land wird
@@ -100,11 +106,11 @@ Platzhalter ergänzt werden.
 
 ## Aaron verkauft die Soßen (KI-Bilder)
 
-In `aaron-verkauf/` liegen KI-generierte Fotos im Hochformat (3:4), auf denen Aaron
-am Höfer-Verkostungsstand steht und die jeweilige Soße präsentiert. Im Soßen-Fokus
-erscheint bei passenden Soßen ein Button **„Aaron verkauft sie“** auf dem Produktfoto;
-ein Klick/Tap wechselt zum KI-Bild (mit kleinem Hinweis „KI-Bild“), erneut klicken
-zeigt wieder das Produktfoto.
+In `aaron-verkauf/` liegen KI-generierte Bilder / Composites für alle **25/25** Soßen,
+auf denen Aaron am Höfer-Verkostungsstand steht und die jeweilige Soße präsentiert.
+Im Soßen-Fokus startet die Ansicht standardmäßig mit dem **Aaron-Bild** (mit kleinem
+Hinweis „KI-Bild“); ein Klick/Tap auf den Button **„Produktfoto“** schaltet mit sanftem
+Crossfade auf das Studio-Produktfoto aus `images/` um (und zurück auf „Aaron verkauft sie“).
 
 - Dateiname = Name des Produktfotos, z. B. `images/mex-cholula-chipotle.jpg` →
   `aaron-verkauf/mex-cholula-chipotle.jpg`.
