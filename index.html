@@ -521,10 +521,10 @@
       gap: 0.75rem;
     }
     .sauce.sauce-enter {
-      animation: sauce-in 180ms ease-out;
+      animation: sauce-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
     }
     @keyframes sauce-in {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(28px) scale(0.94); }
       to { opacity: 1; transform: none; }
     }
     .focus-grid {
@@ -725,6 +725,21 @@
       #close .ico-back { display: none; }
       .bild-card img { max-height: 30vh; }
     }
+
+
+    /* Produktbild klein rechts, Info-Text fließt darum */
+    .focus-grid { display: block; }
+    .info-card { display: flow-root; }
+    .info-card ul { display: block; }
+    .info-card li + li { margin-top: 0.45rem; }
+    .info-card li::before { display: none; }
+    .info-card li { padding-left: 0; }
+    .info-card .bild-card { float: right; width: 42%; min-height: 0; margin: 0 0 0.5rem 0.75rem; background: #fff; }
+    .info-card .bild-card img { height: auto; max-height: 32vh; }
+    .info-card .bild-card .verkauf-toggle { position: static; transform: none; display: block; width: 100%; border-radius: 0; white-space: normal; }
+    .info-card .bild-card { flex-direction: column; display: flex; }
+    .info-card .bild-card.aaron { float: none; width: 100%; margin: 0 0 0.6rem; }
+    .info-card .bild-card.aaron img { max-height: 42vh; }
 
     /* ---------- Ladeanzeige ---------- */
     #loading {
@@ -1542,8 +1557,7 @@
       }
       art.innerHTML =
         '<div class="focus-grid">' +
-          imgHtml +
-          '<section class="block info-card"><h3>Info</h3><ul>' + infoItems + '</ul></section>' +
+          '<section class="block info-card">' + imgHtml + '<h3>Info</h3><ul>' + infoItems + '</ul></section>' +
         '</div>' +
         '<section class="block use-card"><h3>Verwendung &amp; Zweck</h3><p>' +
           esc(s.verwendung || '') + '</p></section>';
@@ -1603,7 +1617,7 @@
       // Bevorzugt den deutschen Ländernamen aus sauces.json
       current.land = (current.list[0] && current.list[0].land) || land || iso;
       current.idx = startIdx || 0;
-      renderFocus();
+      renderFocus(!REDUCED_MOTION);
       sheet.hidden = false;
       // Layout initialisieren, damit der Transition von der Endposition startet
       void sheet.offsetWidth;
