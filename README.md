@@ -144,3 +144,7 @@ angepasst werden.
 ## Anpassen
 Soßen in `sauces.json` ergänzen oder ändern. Das Styling steckt im eingebetteten
 `<style>`-Block in `index.html`.
+
+## Versionen
+Die Meilensteine sind als Git-Tags `v0.1.0` bis `v0.6.0` markiert und in
+[CHANGELOG.md](CHANGELOG.md) aufgeführt (`git tag -n`).
