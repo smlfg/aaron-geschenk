@@ -1431,7 +1431,7 @@
       raf = window.requestAnimationFrame(frame);
     }
 
-    function renderFocus() {
+    function renderFocus(animate) {
       var list = current.list;
 
       if (!list.length) {
@@ -1717,7 +1717,7 @@
       introEl.hidden = false;
       // Reflow erzwingen, damit die Übergänge (Opacity/Scale) sicher starten.
       void introEl.offsetWidth;
-      introBtn.focus();
+      introBtn.focus({ preventScroll: true });
       window.requestAnimationFrame(function () {
         if (introOpen) introEl.classList.add('show');
       });
@@ -1773,14 +1773,14 @@
       }
       if (e.key === 'Tab') {
         e.preventDefault();
-        introBtn.focus();
+        introBtn.focus({ preventScroll: true });
       }
     });
 
     // Fokusfalle: Fokus, der das Overlay verlassen will, wird zurückgeholt.
     // (Nicht in die Liste eingreifen, falls beide Dialoge offen sind.)
     document.addEventListener('focusin', function (e) {
-      if (introOpen && !sauceListOpen && !introEl.contains(e.target)) introBtn.focus();
+      if (introOpen && !sauceListOpen && !introEl.contains(e.target)) introBtn.focus({ preventScroll: true });
     });
 
     setupIntro();
