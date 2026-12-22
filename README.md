@@ -111,9 +111,11 @@ zeigt wieder das Produktfoto.
 - In der „Liste“ tragen Soßen mit KI-Bild ein kleines Badge **„Aaron“**; auf
   Handy/Tablet wird das hochkante KI-Bild ungeschnitten (`contain`) und der
   Umschalter 44 px hoch dargestellt.
-- Erzeugt mit `minimax-coding-plan/MiniMax-H3-Image` (2K, 3:4) über die
-  Referenzen aus `aaron-fotos/` (2 Aaron-Fotos + Stand) und dem jeweiligen
-  Produktfoto. Prompt: Rollen klar zuweisen („image 1/2 = Aaron, image 3 = Stand,
+- Erzeugt lokal mit `mflux` (FLUX.3 Image Klein, `mflux-generate-flux3-edit`,
+  1152×1536) über die Referenzen aus `aaron-fotos/` (2 Aaron-Fotos + Stand) und
+  dem jeweiligen Produktfoto; das Script schneidet danach oben ~10 % ab und
+  skaliert auf max. 1400 px. Voraussetzung: `uv tool install --upgrade mflux`.
+  Prompt im Script: Rollen klar zuweisen („image 1/2 = Aaron, image 3 = Stand,
   image 4 = Produkt“), volles Szenen-Caption statt kurzer Edit-Anweisung.
 - Die Bilder sind bewusst als KI-Bild gekennzeichnet (erfundenes Schürzenlogo,
   winzige Etikett-Texte teils ungenau).
