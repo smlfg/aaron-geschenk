@@ -921,10 +921,19 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #intro, .intro-card, #introBtn { transition: none; }
+      #intro, .intro-card, #introBtn,
+      .intro-card > .intro-eyebrow, .intro-card > #introTitle,
+      .intro-card > .intro-text, .intro-card > #introBtn { transition: none; }
       .intro-card { transform: none; }
+      .intro-card > .intro-eyebrow, .intro-card > #introTitle,
+      .intro-card > .intro-text, .intro-card > #introBtn {
+        transition-delay: 0s;
+      }
       #sheet, #label { transition: none; }
       .bild-card img { transition: none; }
+      .sauce.sauce-enter { animation: none; }
+      #sauce-list.sauce-list--opening .sauce-list-panel,
+      #sauce-list.sauce-list--opening .sauce-list-item { animation: none; }
       #introBtn:active, #sauce-list-btn:active, #close:active,
       #sauce-list-close:active, .sauce-list-item:active,
       .verkauf-toggle:active, .chip:active { transform: none; }
@@ -1718,6 +1727,9 @@
       introReturnFocus = document.activeElement;
       introBtn.removeAttribute('tabindex');
       applyAutoRotate();
+      if (globe && !REDUCED_MOTION) {
+        globe.pointOfView({ altitude: introStartAlt() });
+      }
 
       introEl.hidden = false;
       // Reflow erzwingen, damit die Übergänge (Opacity/Scale) sicher starten.
