@@ -741,24 +741,16 @@
     .info-card .bild-card.aaron { float: none; width: 100%; margin: 0 0 0.6rem; }
     .info-card .bild-card.aaron img { max-height: 42vh; }
 
-    /* Aarons Zitat pro Soße */
-    .quote-card {
-      border-left: 3px solid var(--accent2);
-      background: linear-gradient(135deg, rgba(255,209,102,0.08), rgba(255,79,163,0.05));
-    }
-    .quote-card blockquote {
-      margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.42;
+    /* Aarons Zitat pro Soße – bewusst dezent */
+    .sauce-quote {
+      margin: 0.7rem 0.2rem 0;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1.4;
       font-style: italic;
-      color: var(--text);
-    }
-    .quote-card figcaption {
-      margin-top: 0.35rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--accent2);
+      color: var(--muted);
+      opacity: 0.72;
+      text-align: center;
     }
 
     /* ---------- Ladeanzeige ---------- */
@@ -1577,16 +1569,15 @@
         }, { once: true });
       }
       var quoteHtml = s.zitat
-        ? '<figure class="block quote-card"><h3>Aaron-Zitat</h3><blockquote>„' +
-            esc(s.zitat) + '“</blockquote><figcaption>– Aaron (aus dem Chat)</figcaption></figure>'
+        ? '<p class="sauce-quote">„' + esc(s.zitat) + '“</p>'
         : '';
       art.innerHTML =
         '<div class="focus-grid">' +
           '<section class="block info-card">' + imgHtml + '<h3>Info</h3><ul>' + infoItems + '</ul></section>' +
         '</div>' +
-        quoteHtml +
         '<section class="block use-card"><h3>Verwendung &amp; Zweck</h3><p>' +
-          esc(s.verwendung || '') + '</p></section>';
+          esc(s.verwendung || '') + '</p></section>' +
+        quoteHtml;
 
       cardsEl.innerHTML = '';
       cardsEl.appendChild(art);
