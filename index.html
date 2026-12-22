@@ -4,11 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Eine Welt voller scharfer Soßen: 23 Soßen aus 11 Ländern als interaktiver 3D-Globus – für Aaron zum 30.">
+  <link rel="canonical" href="https://smlfg.github.io/aaron-geschenk/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Für Aaron – 30</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smlfg.github.io/aaron-geschenk/">
+  <meta property="og:title" content="Für Aaron – 30">
+  <meta property="og:description" content="Eine Welt voller scharfer Soßen: 23 Soßen aus 11 Ländern als interaktiver 3D-Globus.">
+  <meta property="og:image" content="https://smlfg.github.io/aaron-geschenk/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Für Aaron – 30: Eine Welt voller scharfer Soßen – 23 Soßen aus 11 Ländern">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Für Aaron – 30">
+  <meta name="twitter:description" content="Eine Welt voller scharfer Soßen: 23 Soßen aus 11 Ländern als interaktiver 3D-Globus.">
+  <meta name="twitter:image" content="https://smlfg.github.io/aaron-geschenk/og-image.png">
   <style>
     :root {
       --bg: #0b0d12;
-      --panel: rgba(18, 21, 29, 0.92);
+      --panel: rgba(18, 21, 29, 0.96);
       --text: #f2f4f8;
       --muted: #9aa3b2;
       --accent: #ff5a1f;
@@ -79,7 +95,52 @@
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
     }
-
+    .heat-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.2rem;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0.45rem auto 0;
+      padding: 0.18rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(11,13,18,0.55);
+      backdrop-filter: blur(6px);
+      pointer-events: auto;
+    }
+    .heat-filter .heat-label {
+      padding: 0 0.35rem 0 0.45rem;
+      font-size: 0.64rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .heat-chip {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.2rem 0.58rem;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.68rem;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .heat-chip:hover { color: var(--text); }
+    .heat-chip[aria-pressed="true"] {
+      background: var(--accent2);
+      color: #211600;
+      font-weight: 700;
+    }
+    .heat-chip:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
     /* ---------- Hover-Label ---------- */
     #label {
       position: fixed;
@@ -100,58 +161,68 @@
     #label.on { opacity: 1; }
     #label .sc { color: var(--accent2); font-size: 0.72rem; }
 
-    /* ---------- Bottom-Sheet / Panel ---------- */
+    /* ---------- Soßen-Fokus (Handy: Vollbild) ---------- */
     #sheet {
       position: fixed;
       z-index: 10;
-      left: 50%;
-      bottom: 0;
-      width: min(30rem, 100%);
-      max-height: 78vh;
-      transform: translate(-50%, 105%);
+      top: 0; bottom: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateY(105%);
       transition: transform .32s cubic-bezier(.2,.8,.2,1);
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-bottom: 0;
-      border-radius: 1rem 1rem 0 0;
       backdrop-filter: blur(14px);
       box-shadow: 0 -12px 40px rgba(0,0,0,0.55);
       display: flex;
       flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0);
       padding-bottom: env(safe-area-inset-bottom, 0);
+      overflow: hidden;
     }
-    #sheet.open { transform: translate(-50%, 0); }
-    #sheet .grip {
-      width: 2.6rem;
-      height: 0.28rem;
-      margin: 0.55rem auto 0.15rem;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.28);
-      flex: 0 0 auto;
-    }
+    #sheet.open { transform: translateY(0); }
+
     #sheet .head {
       display: flex;
       align-items: flex-start;
-      gap: 0.6rem;
-      padding: 0.45rem 1rem 0.6rem;
+      gap: 0.65rem;
+      padding: 0.85rem 0.9rem 0.65rem;
       border-bottom: 1px solid var(--border);
       flex: 0 0 auto;
     }
-    #sheet .head .titles { flex: 1 1 auto; min-width: 0; }
-    #sheet h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      line-height: 1.25;
+    #sheet .head .titles {
+      flex: 1 1 auto;
+      min-width: 0;
+      order: 1;
     }
-    #sheet .land {
-      margin: 0.1rem 0 0;
-      font-size: 0.82rem;
+    #sheet .eyebrow {
+      margin: 0;
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
       color: var(--muted);
     }
+    #sheet h2 {
+      margin: 0.08rem 0 0;
+      font-size: 1.1rem;
+      line-height: 1.28;
+      overflow-wrap: anywhere;
+    }
+    #sheet .scov {
+      display: inline-block;
+      margin-top: 0.38rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 650;
+      color: #1b1200;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    #sheet .scov[hidden] { display: none; }
     #close {
       flex: 0 0 auto;
-      width: 2.1rem;
-      height: 2.1rem;
+      order: 0;
+      width: 2.25rem;
+      height: 2.25rem;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: rgba(255,255,255,0.06);
@@ -163,56 +234,183 @@
       place-items: center;
     }
     #close:hover { background: rgba(255,255,255,0.14); }
-    #cards {
-      overflow-y: auto;
+    #close .ico-x { display: none; }
+    #close .ico-back { display: inline; }
+
+    /* Soßen-Umschalter bei mehreren Soßen im selben Land */
+    #pager {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 0.7rem 1rem 1.1rem;
-      display: grid;
-      gap: 0.7rem;
+      scrollbar-width: none;
+      padding: 0.55rem 0.9rem 0.1rem;
+      flex: 0 0 auto;
     }
-    .card {
+    #pager::-webkit-scrollbar { display: none; }
+    #pager[hidden] { display: none; }
+    .chip {
+      flex: 0 0 auto;
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 0.7rem;
-      padding: 0.65rem 0.75rem;
-      background: rgba(255,255,255,0.035);
-    }
-    .card .name {
-      font-weight: 650;
-      font-size: 1.02rem;
-      margin: 0 0 0.15rem;
-    }
-    .card .scov {
-      display: inline-block;
-      margin: 0 0 0.35rem;
-      padding: 0.12rem 0.5rem;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 13rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chip:hover { background: rgba(255,255,255,0.1); }
+    .chip.active {
       color: #1b1200;
       background: linear-gradient(90deg, var(--accent2), var(--accent));
+      border-color: transparent;
+      font-weight: 650;
     }
-    .card p { margin: 0.2rem 0; font-size: 0.87rem; color: #dfe4ec; }
-    .card .lbl { color: var(--muted); }
-    .card.platzhalter { border-left-color: var(--accent2); border-style: dashed; }
-    .card.platzhalter .name { color: var(--accent2); }
-    #sheet .empty { padding: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* ---------- Inhalt: Bild + Info + Verwendung ---------- */
+    #cards {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 0.75rem 0.9rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .sauce {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .focus-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 0.7rem;
+      align-items: stretch;
+    }
+    .bild-card {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      overflow: hidden;
+      min-height: 10.5rem;
+      background: #e8e5de;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bild-card img {
+      width: 100%;
+      height: 100%;
+      max-height: 34vh;
+      object-fit: contain;
+      display: block;
+    }
+    .bild-card .ph {
+      width: 100%;
+      height: 100%;
+      min-height: 10.5rem;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 35%, rgba(255,90,31,0.3), rgba(21,26,36,0.95) 70%);
+    }
+    .bild-card .ph .ic { font-size: 2.4rem; }
+
+    .block {
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.7rem 0.78rem;
+      background: rgba(255,255,255,0.035);
+    }
+    .block h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      font-weight: 700;
+    }
+    .info-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .info-card li {
+      position: relative;
+      padding-left: 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: #dfe4ec;
+      overflow-wrap: anywhere;
+    }
+    .info-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 0.34rem;
+      height: 0.34rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .info-card li strong {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 650;
+      margin-bottom: 0.02rem;
+    }
+    .use-card {
+      border-left: 3px solid var(--accent);
+    }
+    .use-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: #eef1f6;
+      overflow-wrap: anywhere;
+    }
+    .sauce.platzhalter .block { border-style: dashed; border-color: var(--accent2); }
+    .sauce.platzhalter .use-card { border-left-color: var(--accent2); }
+    #sheet .empty { padding: 1rem 0; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 340px) {
+      .focus-grid { grid-template-columns: 1fr; }
+      .bild-card img { max-height: 28vh; }
+    }
 
     /* Desktop: Panel an der Seite */
     @media (min-width: 900px) {
       #sheet {
         left: auto;
         right: 1rem;
-        bottom: 1rem;
         top: 1rem;
-        width: 24rem;
-        max-height: none;
+        bottom: 1rem;
+        width: 25rem;
+        height: auto;
+        border: 1px solid var(--border);
         border-radius: 1rem;
-        border-bottom: 1px solid var(--border);
         transform: translateX(calc(100% + 2rem));
+        padding-top: 0;
+        padding-bottom: 0;
       }
       #sheet.open { transform: translateX(0); }
-      #sheet .grip { display: none; }
+      #sheet .head { padding-top: 0.9rem; }
+      #sheet .head .titles { order: 0; }
+      #close { order: 1; margin-left: auto; }
+      #close .ico-x { display: inline; }
+      #close .ico-back { display: none; }
+      .bild-card img { max-height: 30vh; }
     }
 
     /* ---------- Ladeanzeige ---------- */
@@ -253,8 +451,127 @@
       border-radius: 999px;
       background: rgba(11,13,18,0.5);
       transition: opacity .3s ease;
+      white-space: nowrap;
     }
     #hint.hide { opacity: 0; }
+
+    /* ---------- Auftakt (Intro-Overlay) ---------- */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+               max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: radial-gradient(ellipse at 50% 42%, rgba(18, 23, 34, 0.55) 0%, rgba(7, 9, 13, 0.84) 72%);
+      -webkit-backdrop-filter: blur(10px) saturate(1.05);
+      backdrop-filter: blur(10px) saturate(1.05);
+      opacity: 0;
+      transition: opacity .42s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #intro[hidden] { display: none; }
+    #intro.show { opacity: 1; }
+
+    .intro-card {
+      position: relative;
+      flex: 0 0 auto;
+      width: min(31rem, 100%);
+      margin: auto;
+      padding: clamp(1.7rem, 6vw, 2.75rem) clamp(1.3rem, 6vw, 2.6rem) clamp(1.55rem, 5vw, 2.35rem);
+      border: 1px solid var(--border);
+      border-radius: 1.35rem;
+      background: linear-gradient(180deg, rgba(24, 28, 39, 0.92) 0%, rgba(14, 17, 24, 0.96) 100%);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 90px rgba(255, 90, 31, 0.07);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+      transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .5s ease;
+    }
+    #intro.show .intro-card { opacity: 1; transform: none; }
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(9rem, 45%);
+      height: 2px;
+      transform: translateX(-50%);
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(90deg, transparent, var(--accent2), var(--accent), transparent);
+      opacity: 0.9;
+    }
+
+    .intro-eyebrow {
+      margin: 0 0 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+    .intro-eyebrow[hidden] { display: none; }
+
+    #introTitle {
+      margin: 0;
+      font-size: clamp(1.55rem, 6.2vw, 2.35rem);
+      line-height: 1.16;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      text-wrap: balance;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .intro-text {
+      margin: 1.1rem auto 0;
+      max-width: 26rem;
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+      line-height: 1.65;
+      color: #cfd6e2;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+    .intro-text[hidden] { display: none; }
+
+    #introBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9rem;
+      margin-top: clamp(1.4rem, 5vw, 1.9rem);
+      padding: 0.7rem 1.55rem;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+      color: #1b1200;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 90, 31, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    #introBtn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 12px 32px rgba(255, 90, 31, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    #introBtn:active { transform: translateY(1px) scale(0.99); }
+    #introBtn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #intro, .intro-card, #introBtn { transition: none; }
+      .intro-card { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -265,19 +582,30 @@
     <h1>Für Aaron – 30</h1>
     <p>Eine Welt voller scharfer Soßen</p>
     <span class="legend"><span class="dot"></span> Länder mit Soßen</span>
+    <div class="heat-filter" role="group" aria-label="Nach Schärfe filtern">
+      <span class="heat-label">Schärfe</span>
+      <button type="button" class="heat-chip" data-heat="all" aria-pressed="true">Alle</button>
+      <button type="button" class="heat-chip" data-heat="mild" aria-pressed="false" title="bis 5.000 SHU">Mild</button>
+      <button type="button" class="heat-chip" data-heat="mittel" aria-pressed="false" title="5.000–30.000 SHU">Mittel</button>
+      <button type="button" class="heat-chip" data-heat="scharf" aria-pressed="false" title="über 30.000 SHU">Scharf</button>
+    </div>
   </header>
 
   <div id="label" aria-hidden="true"></div>
 
   <aside id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" hidden>
-    <div class="grip"></div>
     <div class="head">
+      <button id="close" type="button" aria-label="Zurück zur Weltkarte">
+        <span class="ico-back" aria-hidden="true">←</span>
+        <span class="ico-x" aria-hidden="true">✕</span>
+      </button>
       <div class="titles">
+        <p class="eyebrow" id="sheetLand"></p>
         <h2 id="sheetTitle">–</h2>
-        <p class="land" id="sheetLand"></p>
+        <span class="scov" id="sheetScov" hidden></span>
       </div>
-      <button id="close" type="button" aria-label="Schließen">✕</button>
     </div>
+    <div id="pager" hidden></div>
     <div id="cards"></div>
   </aside>
 
@@ -285,39 +613,134 @@
 
   <div id="loading"><div class="sp"></div><div>Globus wird geladen …</div></div>
 
-  <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+  <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introText" hidden>
+    <div class="intro-card">
+      <p class="intro-eyebrow" id="introEyebrow" hidden></p>
+      <h2 id="introTitle"></h2>
+      <p class="intro-text" id="introText" hidden></p>
+      <button id="introBtn" type="button"></button>
+    </div>
+  </div>
+
+  <script src="vendor/globe.gl.min.js"></script>
   <script>
   (function () {
     'use strict';
 
-    var GEO_URL = 'https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
+    // ---------------------------------------------------------------
+    // Auftakt (Intro-Overlay) – Texte hier anpassen.
+    // INTRO.text bleibt zunächst leer; mehrzeilige Texte sind erlaubt,
+    // Zeilenumbrüche werden respektiert (white-space: pre-line).
+    // ---------------------------------------------------------------
+    var INTRO = {
+      eyebrow: 'Für Aaron – 30',
+      title: 'Eine Welt voller scharfer Soßen',
+      text: '', // hier kommt Samuels persönlicher Text hinein (mehrzeilig erlaubt)
+      button: 'Welt entdecken'
+    };
+
+    var GEO_URL = 'vendor/ne_110m_admin_0_countries.geojson';
     var SAUCES_URL = 'sauces.json';
 
     var labelEl = document.getElementById('label');
     var sheet = document.getElementById('sheet');
     var sheetTitle = document.getElementById('sheetTitle');
     var sheetLand = document.getElementById('sheetLand');
+    var sheetScov = document.getElementById('sheetScov');
+    var pagerEl = document.getElementById('pager');
     var cardsEl = document.getElementById('cards');
     var closeBtn = document.getElementById('close');
     var hintEl = document.getElementById('hint');
     var loadingEl = document.getElementById('loading');
+    var introEl = document.getElementById('intro');
+    var introEyebrow = document.getElementById('introEyebrow');
+    var introTitle = document.getElementById('introTitle');
+    var introText = document.getElementById('introText');
+    var introBtn = document.getElementById('introBtn');
+    var heatBtns = document.querySelectorAll('.heat-chip');
 
+    var allSauces = [];
+    var heatFilter = 'all';
     var sauces = [];
     var byIso = {};       // ISO_A3 -> Saucen[]
     var isoAlias = {};    // abweichende Datensatz-IDs -> ISO_A3
     var globe = null;
+    var orbit = null;
+    var lastPolygonClick = 0;
+    var worldFeatures = [];
+    var current = { iso: '', land: '', list: [], idx: 0 };
+
+    // Auftakt-Zustand
+    var REDUCED_MOTION = !!(window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var introShown = false;
+    var introOpen = false;
+    var introTimer = 0;
+    var introReturnFocus = null;
 
     // ---------------------------------------------------------------
-    // Saucen laden
+    // Saucen laden + Schärfe-Filter
     // ---------------------------------------------------------------
-    function indexSauces(list) {
-      sauces = list || [];
+    function heatBucket(s) {
+      var nums = String((s && s.scoville) || '').match(/\d[\d.]*/g) || [];
+      var vals = nums.map(function (n) {
+        return parseInt(n.replace(/\./g, ''), 10);
+      }).filter(function (n) { return isFinite(n); });
+      if (!vals.length) return '';
+      var hi = Math.max.apply(null, vals); // obere Grenze der angegebenen Schärfe
+      if (hi <= 5000) return 'mild';
+      if (hi <= 30000) return 'mittel';
+      return 'scharf';
+    }
+
+    function rebuildByIso() {
+      sauces = allSauces.filter(function (s) {
+        return heatFilter === 'all' || heatBucket(s) === heatFilter;
+      });
       byIso = {};
       sauces.forEach(function (s) {
         var key = String(s.iso || '').toUpperCase();
         if (!byIso[key]) byIso[key] = [];
         byIso[key].push(s);
       });
+    }
+
+    function indexSauces(list) {
+      allSauces = list || [];
+      rebuildByIso();
+    }
+
+    function updateHeatButtons() {
+      Array.prototype.forEach.call(heatBtns, function (btn) {
+        var active = btn.getAttribute('data-heat') === heatFilter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function applyHeatFilter(mode) {
+      if (mode !== 'all' && mode !== 'mild' && mode !== 'mittel' && mode !== 'scharf') mode = 'all';
+      if (mode === heatFilter) return;
+      heatFilter = mode;
+      rebuildByIso();
+      updateHeatButtons();
+      if (sheet.classList.contains('open')) closeSheet();
+      if (globe) {
+        globe.polygonCapColor(polygonCapFor);
+        globe.polygonAltitude(polygonAltitudeFor);
+      }
+    }
+
+    function polygonCapFor(d) {
+      var p = (d && d.properties) || {};
+      var primary = buildAlias(p);
+      var has = primary && byIso[primary];
+      return colorFor(has ? primary : '', false);
+    }
+
+    function polygonAltitudeFor(d) {
+      var p = (d && d.properties) || {};
+      var primary = buildAlias(p);
+      return (primary && byIso[primary]) ? 0.012 : 0.004;
     }
 
     // ---------------------------------------------------------------
@@ -370,7 +793,7 @@
     }
 
     // ---------------------------------------------------------------
-    // Panel befüllen
+    // Fokus-Ansicht: Bild + Info + Verwendung/Zweck
     // ---------------------------------------------------------------
     function isPlatzhalter(s) {
       return /platzhalter/i.test(String(s.name || '')) ||
@@ -384,41 +807,153 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderSheet(iso, land) {
-      var list = byIso[iso] || [];
-      sheetTitle.textContent = land || (list[0] && list[0].land) || iso;
-      sheetLand.textContent = list.length
-        ? list.length + (list.length === 1 ? ' Soße' : ' Soßen')
-        : '';
-      cardsEl.innerHTML = '';
+    // Kurze, unterscheidbare Chip-Beschriftungen für mehrere Soßen eines Landes.
+    function chipLabels(list) {
+      var names = list.map(function (s) { return String(s.name || ''); });
+      if (names.length < 2) return names;
+      // Gemeinsamen Anfang nur unter Namen mit gleichem ersten Wort kürzen,
+      // damit z. B. „Cholula …“ verschwindet, „Grüne Jalapeño-Sauce“ aber bleibt.
+      var firstWord = names[0].split(' ')[0];
+      var group = names.filter(function (n) { return n.indexOf(firstWord) === 0; });
+      var prefix = '';
+      if (group.length >= 2) {
+        prefix = group[0];
+        group.slice(1).forEach(function (n) {
+          var m = Math.min(prefix.length, n.length), j = 0;
+          while (j < m && prefix.charAt(j) === n.charAt(j)) j++;
+          prefix = prefix.slice(0, j);
+        });
+        var lastSpace = prefix.lastIndexOf(' ');
+        prefix = lastSpace > 3 ? prefix.slice(0, lastSpace + 1) : '';
+      }
+      return names.map(function (n) {
+        var s = prefix && n.indexOf(prefix) === 0 ? n.slice(prefix.length) : n;
+        s = s.replace(/[（(][^)）]*[)）]/g, ' ')
+             .replace(/^[\s–\-—:|:,]+/, '')
+             .replace(/\s+/g, ' ')
+             .trim();
+        if (!s) s = n;
+        if (s.length > 26) s = s.slice(0, 25).trim() + '…';
+        return s;
+      });
+    }
+
+    function placeholderFig() {
+      return '<figure class="bild-card"><div class="ph" aria-hidden="true"><span class="ic">🌶️</span></div></figure>';
+    }
+
+    function renderFocus() {
+      var list = current.list;
+
       if (!list.length) {
+        sheetTitle.textContent = current.land || current.iso;
+        sheetLand.textContent = '';
+        sheetScov.hidden = true;
+        sheetScov.textContent = '';
+        pagerEl.hidden = true;
+        pagerEl.innerHTML = '';
         cardsEl.innerHTML = '<div class="empty">Für dieses Land ist noch keine Soße eingetragen.</div>';
+        return;
+      }
+
+      var s = list[current.idx] || list[0];
+
+      sheetTitle.textContent = s.name;
+      sheetLand.textContent = (current.land || s.land || current.iso) +
+        (list.length > 1 ? ' · ' + (current.idx + 1) + ' von ' + list.length : '');
+      if (s.scoville) {
+        sheetScov.textContent = s.scoville;
+        sheetScov.hidden = false;
       } else {
-        list.forEach(function (s) {
-          var div = document.createElement('article');
-          div.className = 'card' + (isPlatzhalter(s) ? ' platzhalter' : '');
-          var img = '';
-          if (s.bild) {
-            img = '<img src="' + esc(s.bild) + '" alt="' + esc(s.name) + '" ' +
-                  'style="max-width:100%;border-radius:.5rem;margin:.35rem 0 .15rem;display:block">';
+        sheetScov.textContent = '';
+        sheetScov.hidden = true;
+      }
+
+      if (list.length > 1) {
+        pagerEl.hidden = false;
+        pagerEl.innerHTML = '';
+        var labels = chipLabels(list);
+        labels.forEach(function (lbl, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip' + (i === current.idx ? ' active' : '');
+          b.textContent = lbl;
+          b.title = list[i].name;
+          b.setAttribute('aria-pressed', i === current.idx ? 'true' : 'false');
+          b.addEventListener('click', function () { selectSauce(i); });
+          pagerEl.appendChild(b);
+        });
+        window.requestAnimationFrame(function () {
+          var act = pagerEl.querySelector('.chip.active');
+          if (act) {
+            pagerEl.scrollLeft = Math.max(0, act.offsetLeft - (pagerEl.clientWidth - act.offsetWidth) / 2);
           }
-          div.innerHTML =
-            '<p class="name">' + esc(s.name) + '</p>' +
-            (s.scoville ? '<span class="scov">' + esc(s.scoville) + '</span>' : '') +
-            img +
-            (s.herstellung ? '<p><span class="lbl">Herstellung:</span> ' + esc(s.herstellung) + '</p>' : '') +
-            (s.verwendung ? '<p><span class="lbl">Verwendung:</span> ' + esc(s.verwendung) + '</p>' : '');
-          cardsEl.appendChild(div);
+        });
+      } else {
+        pagerEl.hidden = true;
+        pagerEl.innerHTML = '';
+      }
+
+      var infoItems = '';
+      if (s.land || current.land) {
+        infoItems += '<li><strong>Land</strong>' + esc(s.land || current.land) + '</li>';
+      }
+      if (s.herstellung) {
+        infoItems += '<li><strong>Herstellung</strong>' + esc(s.herstellung) + '</li>';
+      }
+
+      var imgHtml = s.bild
+        ? '<figure class="bild-card"><img src="' + esc(s.bild) + '" alt="' + esc(s.name) +
+          '" loading="lazy" decoding="async"></figure>'
+        : placeholderFig();
+
+      var art = document.createElement('article');
+      art.className = 'sauce' + (isPlatzhalter(s) ? ' platzhalter' : '');
+      art.innerHTML =
+        '<div class="focus-grid">' +
+          imgHtml +
+          '<section class="block info-card"><h3>Info</h3><ul>' + infoItems + '</ul></section>' +
+        '</div>' +
+        '<section class="block use-card"><h3>Verwendung &amp; Zweck</h3><p>' +
+          esc(s.verwendung || '') + '</p></section>';
+
+      cardsEl.innerHTML = '';
+      cardsEl.appendChild(art);
+      cardsEl.scrollTop = 0;
+
+      var img = art.querySelector('img');
+      if (img) {
+        img.addEventListener('error', function () {
+          var fig = img.parentNode;
+          if (fig) fig.outerHTML = placeholderFig();
         });
       }
+    }
+
+    function selectSauce(i) {
+      if (!current.list.length) return;
+      var n = current.list.length;
+      current.idx = ((i % n) + n) % n;
+      renderFocus();
+    }
+
+    function renderSheet(iso, land, startIdx) {
+      current.iso = iso;
+      current.list = byIso[iso] || [];
+      // Bevorzugt den deutschen Ländernamen aus sauces.json
+      current.land = (current.list[0] && current.list[0].land) || land || iso;
+      current.idx = startIdx || 0;
+      renderFocus();
       sheet.hidden = false;
       // Layout initialisieren, damit der Transition von der Endposition startet
       void sheet.offsetWidth;
       sheet.classList.add('open');
+      if (orbit) orbit.autoRotate = false;
     }
 
     function closeSheet() {
       sheet.classList.remove('open');
+      if (orbit) orbit.autoRotate = true;
       window.setTimeout(function () {
         if (!sheet.classList.contains('open')) sheet.hidden = true;
       }, 340);
@@ -426,8 +961,131 @@
 
     closeBtn.addEventListener('click', closeSheet);
     document.addEventListener('keydown', function (e) {
+      // Solange der Auftakt offen ist, hat er Vorrang (ESC schließt nur ihn).
+      if (introOpen) return;
       if (e.key === 'Escape') closeSheet();
+      if (!sheet.classList.contains('open') || current.list.length < 2) return;
+      if (e.key === 'ArrowRight') selectSauce(current.idx + 1);
+      if (e.key === 'ArrowLeft') selectSauce(current.idx - 1);
     });
+
+    // ---------------------------------------------------------------
+    // Auftakt (Intro-Overlay)
+    // ---------------------------------------------------------------
+    function setupIntro() {
+      var eyebrow = String(INTRO.eyebrow == null ? '' : INTRO.eyebrow);
+      var title = String(INTRO.title == null ? '' : INTRO.title);
+      var text = String(INTRO.text == null ? '' : INTRO.text);
+      var button = String(INTRO.button == null ? '' : INTRO.button).trim();
+
+      introEyebrow.textContent = eyebrow;
+      introEyebrow.hidden = !eyebrow.trim();
+      introTitle.textContent = title;
+      introText.textContent = text;
+      introText.hidden = !text.trim();
+      introBtn.textContent = button || 'Welt entdecken';
+    }
+
+    function showIntro() {
+      if (introShown) return;
+      introShown = true;
+      introOpen = true;
+      introReturnFocus = document.activeElement;
+      introBtn.removeAttribute('tabindex');
+      if (orbit) orbit.autoRotate = false;
+
+      introEl.hidden = false;
+      // Reflow erzwingen, damit die Übergänge (Opacity/Scale) sicher starten.
+      void introEl.offsetWidth;
+      introBtn.focus();
+      window.requestAnimationFrame(function () {
+        if (introOpen) introEl.classList.add('show');
+      });
+    }
+
+    function closeIntro() {
+      if (!introOpen) return;
+      introOpen = false;
+      introEl.classList.remove('show');
+      // Sofort aus der Tab-Reihenfolge nehmen; hidden folgt nach der Animation.
+      introBtn.tabIndex = -1;
+      if (orbit && !sheet.classList.contains('open')) orbit.autoRotate = true;
+
+      var back = introReturnFocus;
+      introReturnFocus = null;
+      if (back && back !== document.body && document.contains(back) &&
+          typeof back.focus === 'function') {
+        back.focus();
+      } else {
+        introBtn.blur();
+      }
+
+      var finish = function () {
+        if (introOpen) return;
+        window.clearTimeout(introTimer);
+        introTimer = 0;
+        introEl.hidden = true;
+        introEl.classList.remove('show');
+      };
+      if (REDUCED_MOTION) {
+        finish();
+      } else {
+        window.clearTimeout(introTimer);
+        introTimer = window.setTimeout(finish, 460);
+      }
+    }
+
+    // Eigener Keydown-Handler nach dem Soßen-Handler: ESC/Enter schließen den
+    // Auftakt, Tab bleibt im Overlay (einziger fokussierbarer Punkt: Button).
+    document.addEventListener('keydown', function (e) {
+      if (!introOpen) return;
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeIntro();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeIntro();
+        return;
+      }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        introBtn.focus();
+      }
+    });
+
+    // Fokusfalle: Fokus, der das Overlay verlassen will, wird zurückgeholt.
+    document.addEventListener('focusin', function (e) {
+      if (introOpen && !introEl.contains(e.target)) introBtn.focus();
+    });
+
+    setupIntro();
+    introBtn.addEventListener('click', closeIntro);
+    updateHeatButtons();
+    Array.prototype.forEach.call(heatBtns, function (btn) {
+      btn.addEventListener('click', function () {
+        applyHeatFilter(btn.getAttribute('data-heat'));
+      });
+    });
+
+    // Wischen über den Inhalt wechselt zwischen Soßen desselben Landes
+    var touchX = 0, touchY = 0;
+    cardsEl.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    cardsEl.addEventListener('touchend', function (e) {
+      if (current.list.length < 2) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - touchX, dy = t.clientY - touchY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        selectSauce(current.idx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
 
     // ---------------------------------------------------------------
     // Globus
@@ -460,9 +1118,104 @@
       globe.pointOfView({ altitude: alt });
     }
 
+    // Mittelpunkt eines Landes (Bounding-Box der GeoJSON-Koordinaten)
+    function featureCenter(feature) {
+      var geom = feature && feature.geometry;
+      var coords = geom && geom.coordinates;
+      if (!coords) return null;
+      var minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+      (function walk(c) {
+        if (!c || !c.length) return;
+        if (typeof c[0] === 'number') {
+          var lng = c[0], lat = c[1];
+          if (lng < minLng) minLng = lng;
+          if (lng > maxLng) maxLng = lng;
+          if (lat < minLat) minLat = lat;
+          if (lat > maxLat) maxLat = lat;
+        } else {
+          for (var k = 0; k < c.length; k++) walk(c[k]);
+        }
+      })(coords);
+      if (minLat > maxLat) return null;
+      return { lat: (minLat + maxLat) / 2, lng: (minLng + maxLng) / 2 };
+    }
+
+    function focusCountry(d) {
+      if (!globe || !d) return;
+      var c = featureCenter(d);
+      if (!c) return;
+      var cam = globe.pointOfView() || {};
+      globe.pointOfView({
+        lat: c.lat,
+        lng: c.lng,
+        altitude: cam.altitude || 1.5
+      }, 800);
+    }
+
+    // Tap-Treffer per Punkt-in-Polygon: globe.gl feuert onPolygonClick auf
+    // Touch-Geräten nicht zuverlässig, deshalb prüfen wir Taps selbst.
+    function pointInRing(lat, lng, ring) {
+      var inside = false;
+      for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        var xi = ring[i][0], yi = ring[i][1];
+        var xj = ring[j][0], yj = ring[j][1];
+        if (((yi > lat) !== (yj > lat)) &&
+            (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) {
+          inside = !inside;
+        }
+      }
+      return inside;
+    }
+
+    function pointInFeature(lat, lng, feature) {
+      var geom = feature && feature.geometry;
+      if (!geom || !geom.coordinates) return false;
+      if (geom.type === 'Polygon') {
+        return geom.coordinates.length > 0 && pointInRing(lat, lng, geom.coordinates[0]);
+      }
+      if (geom.type === 'MultiPolygon') {
+        for (var k = 0; k < geom.coordinates.length; k++) {
+          var poly = geom.coordinates[k];
+          if (poly && poly.length > 0 && pointInRing(lat, lng, poly[0])) return true;
+        }
+      }
+      return false;
+    }
+
+    function featureAt(lat, lng) {
+      for (var i = 0; i < worldFeatures.length; i++) {
+        if (pointInFeature(lat, lng, worldFeatures[i])) return worldFeatures[i];
+      }
+      return null;
+    }
+
+    function openFeature(d) {
+      if (!d) return;
+      var p = d.properties || {};
+      var primary = buildAlias(p);
+      if (!primary || !byIso[primary]) return;
+      lastPolygonClick = Date.now();
+      hideHint();
+      focusCountry(d);
+      renderSheet(primary, p.NAME || primary);
+    }
+
+    function handleTapAt(clientX, clientY) {
+      if (!globe) return;
+      var el = document.getElementById('globe');
+      var rect = el.getBoundingClientRect();
+      var coords = globe.toGlobeCoords(clientX - rect.left, clientY - rect.top);
+      if (!coords) return;
+      var feature = featureAt(coords.lat, coords.lng);
+      if (feature) openFeature(feature);
+    }
+
     function hideLoading() {
       loadingEl.classList.add('hide');
-      window.setTimeout(function () { loadingEl.style.display = 'none'; }, 450);
+      window.setTimeout(function () {
+        loadingEl.style.display = 'none';
+        showIntro();
+      }, 450);
     }
 
     function hideHint() {
@@ -484,6 +1237,7 @@
     ]).then(function (res) {
       indexSauces(res[0]);
       var geo = res[1];
+      worldFeatures = geo.features || [];
 
       globe = new Globe(document.getElementById('globe'))
         .backgroundColor('rgba(0,0,0,0)')
@@ -493,19 +1247,10 @@
         .showGraticules(false)
         .enablePointerInteraction(true)
         .polygonsData(geo.features)
-        .polygonCapColor(function (d) {
-          var p = d.properties || {};
-          var primary = buildAlias(p);
-          var has = primary && byIso[primary];
-          return colorFor(has ? primary : '', false);
-        })
+        .polygonCapColor(polygonCapFor)
         .polygonSideColor(function () { return 'rgba(0,0,0,0.45)'; })
         .polygonStrokeColor(function () { return 'rgba(255,255,255,0.12)'; })
-        .polygonAltitude(function (d) {
-          var p = d.properties || {};
-          var primary = buildAlias(p);
-          return (primary && byIso[primary]) ? 0.012 : 0.004;
-        })
+        .polygonAltitude(polygonAltitudeFor)
         .polygonLabel(function (d) {
           var p = d.properties || {};
           var primary = buildAlias(p);
@@ -534,17 +1279,13 @@
           }
         })
         .onPolygonClick(function (d) {
-          var p = (d && d.properties) || {};
-          var primary = buildAlias(p);
-          if (!primary || !byIso[primary]) return;
-          hideHint();
-          renderSheet(primary, p.NAME || primary);
+          openFeature(d);
         })
         .onGlobeReady(hideLoading);
 
       // Auto-Rotation über die Three.js-OrbitControls (globe.gl bietet dafür
       // keine eigene Methode, controls() liefert das OrbitControls-Objekt).
-      var orbit = globe.controls();
+      orbit = globe.controls();
       orbit.enableDamping = true;
       orbit.dampingFactor = 0.1;
       orbit.autoRotate = true;
@@ -552,19 +1293,58 @@
 
       sizeGlobe();
 
-      // Touch: Rotation pausiert beim Ziehen, setzt danach fort
+      // Direktlink auf ein Land, z. B. index.html#MEX
+      (function openFromHash() {
+        var m = /^#([A-Za-z]{3})$/.exec(window.location.hash || '');
+        if (!m) return;
+        var iso = m[1].toUpperCase();
+        if (!byIso[iso]) return;
+        var feature = null;
+        geo.features.forEach(function (f) {
+          if (!feature && buildAlias(f.properties || {}) === iso) feature = f;
+        });
+        if (feature) focusCountry(feature);
+        var land = (feature && feature.properties && feature.properties.NAME) || byIso[iso][0].land;
+        hideHint();
+        renderSheet(iso, land);
+      })();
+
+      // Touch: Rotation pausiert beim Ziehen, setzt danach fort.
+      // Kurzer Tap (ohne Ziehen) öffnet das Land unter dem Finger.
       var canvas = document.querySelector('#globe canvas');
       if (canvas) {
-        canvas.addEventListener('touchstart', function () {
+        var tapX = 0, tapY = 0, tapT = 0, tapMoved = false;
+        canvas.addEventListener('touchstart', function (e) {
           orbit.autoRotateSpeed = 0;
+          if (e.touches.length === 1) {
+            tapX = e.touches[0].clientX;
+            tapY = e.touches[0].clientY;
+            tapT = Date.now();
+            tapMoved = false;
+          } else {
+            tapMoved = true;
+          }
         }, { passive: true });
-        canvas.addEventListener('touchend', function () {
+        canvas.addEventListener('touchmove', function (e) {
+          if (e.touches.length === 1 &&
+              (Math.abs(e.touches[0].clientX - tapX) > 10 ||
+               Math.abs(e.touches[0].clientY - tapY) > 10)) {
+            tapMoved = true;
+          }
+        }, { passive: true });
+        canvas.addEventListener('touchend', function (e) {
           orbit.autoRotateSpeed = 0.55;
+          if (tapMoved || Date.now() - tapT > 600) return;
+          var t = e.changedTouches && e.changedTouches[0];
+          if (!t) return;
+          // Erst nach dem Loslassen prüfen, damit die Kamera nicht mehr dreht.
+          window.setTimeout(function () { handleTapAt(t.clientX, t.clientY); }, 0);
         }, { passive: true });
       }
 
       // Klick außerhalb des Panels schließt es (nur Desktop)
       document.getElementById('globe').addEventListener('click', function (e) {
+        if (Date.now() - lastPolygonClick < 300) return;
         if (window.innerWidth >= 900 && sheet.classList.contains('open')) {
           // Polygon-Click wird danach ebenfalls behandelt; hier nur bei Nicht-Polygon schließen
           if (e.target === canvas) closeSheet();
@@ -581,9 +1361,9 @@
           .backgroundColor('rgba(0,0,0,0)')
           .showAtmosphere(true)
           .atmosphereColor('#4a7dd6');
-        var orbit2 = globe.controls();
-        orbit2.autoRotate = true;
-        orbit2.autoRotateSpeed = 0.55;
+        orbit = globe.controls();
+        orbit.autoRotate = true;
+        orbit.autoRotateSpeed = 0.55;
         sizeGlobe();
         window.setTimeout(hideLoading, 1200);
       } catch (e) { /* ignorieren */ }

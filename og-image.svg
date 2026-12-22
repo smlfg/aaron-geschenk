@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="45%" r="85%">
+      <stop offset="0%" stop-color="#1a2233"/>
+      <stop offset="55%" stop-color="#0d111a"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5a1f" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff5a1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sphere" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#2a3448"/>
+      <stop offset="70%" stop-color="#121824"/>
+      <stop offset="100%" stop-color="#0a0d14"/>
+    </radialGradient>
+    <clipPath id="globeClip"><circle cx="880" cy="315" r="190"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="880" cy="315" r="390" fill="url(#glow)"/>
+
+  <!-- Globus -->
+  <circle cx="880" cy="315" r="190" fill="url(#sphere)" stroke="#ff5a1f" stroke-width="3"/>
+  <g clip-path="url(#globeClip)" fill="none" stroke="#ff5a1f" stroke-opacity="0.55" stroke-width="2">
+    <ellipse cx="880" cy="315" rx="190" ry="60"/>
+    <ellipse cx="880" cy="315" rx="190" ry="125"/>
+    <ellipse cx="880" cy="315" rx="65" ry="190"/>
+    <ellipse cx="880" cy="315" rx="130" ry="190"/>
+    <line x1="690" y1="315" x2="1070" y2="315"/>
+    <path d="M 735 215 Q 880 265 1025 215"/>
+    <path d="M 725 400 Q 880 355 1035 400"/>
+  </g>
+
+  <!-- Markierungspunkte -->
+  <g>
+    <circle cx="842" cy="255" r="9" fill="#ffd166"/>
+    <circle cx="842" cy="255" r="18" fill="none" stroke="#ffd166" stroke-opacity="0.4" stroke-width="3"/>
+    <circle cx="930" cy="345" r="8" fill="#ff5a1f"/>
+    <circle cx="930" cy="345" r="16" fill="none" stroke="#ff5a1f" stroke-opacity="0.4" stroke-width="3"/>
+    <circle cx="885" cy="400" r="6" fill="#ff7a3d"/>
+    <circle cx="800" cy="350" r="6" fill="#ffd166" fill-opacity="0.85"/>
+  </g>
+
+  <!-- Text -->
+  <text x="96" y="250" fill="#f2f4f8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-1">Für Aaron – 30</text>
+  <text x="100" y="318" fill="#9aa3b2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36">Eine Welt voller scharfer Soßen</text>
+
+  <g>
+    <rect x="100" y="372" rx="24" width="330" height="52" fill="#ff5a1f" fill-opacity="0.14" stroke="#ff5a1f" stroke-opacity="0.45"/>
+    <circle cx="130" cy="398" r="7" fill="#ff5a1f"/>
+    <text x="150" y="407" fill="#e8ecf3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">23 Soßen · 11 Länder</text>
+  </g>
+</svg>
