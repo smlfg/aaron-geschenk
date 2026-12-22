@@ -678,6 +678,77 @@
       color: #eef1f6;
       overflow-wrap: anywhere;
     }
+    /* Schärfe-Skala & Dosierempfehlung */
+    .heat-card {
+      border-left: 3px solid var(--accent2);
+    }
+    .heat-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .heat-head h3 { margin: 0; }
+    .heat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #16181f;
+      background: linear-gradient(90deg, #ffd166, #ff8c42);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .heat-badge.lvl-1 { background: #a8e6cf; }
+    .heat-badge.lvl-2 { background: #ffd166; }
+    .heat-badge.lvl-3 { background: #ffa94d; }
+    .heat-badge.lvl-4 { background: #ff6b4a; color: #fff; }
+    .heat-badge.lvl-5 { background: linear-gradient(90deg, #ff3b3b, #ff4fa3); color: #fff; }
+    .heat-bar {
+      position: relative;
+      height: 0.55rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a8e6cf 0%, #ffd166 25%, #ff922b 52%, #ff4d4d 78%, #d63384 100%);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.35);
+    }
+    .heat-marker {
+      position: absolute;
+      top: 50%;
+      width: 0.95rem;
+      height: 0.95rem;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #16181f;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.55), 0 0 0 2px rgba(255,255,255,0.28);
+      transform: translate(-50%, -50%);
+    }
+    .heat-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.28rem 0 0.55rem;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .heat-dose {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #eef1f6;
+    }
+    .heat-dose strong {
+      color: var(--accent2);
+      font-weight: 650;
+    }
+    .heat-note {
+      margin: 0.35rem 0 0;
+      font-size: 0.7rem;
+      line-height: 1.35;
+      color: var(--muted);
+      opacity: 0.85;
+    }
     .sauce.platzhalter .block { border-style: dashed; border-color: var(--accent2); }
     .sauce.platzhalter .use-card { border-left-color: var(--accent2); }
     #sheet .empty { padding: 1rem 0; color: var(--muted); font-size: 0.9rem; }
@@ -1639,6 +1710,7 @@
           art.classList.remove('sauce-enter');
         }, { once: true });
       }
+      var heatHtml = buildHeatCard(s.scoville);
       var quoteHtml = s.zitat
         ? '<p class="sauce-quote">„' + esc(s.zitat) + '“</p>'
         : '';
@@ -1648,6 +1720,7 @@
         '</div>' +
         '<section class="block use-card"><h3>Verwendung &amp; Zweck</h3><p>' +
           esc(s.verwendung || '') + '</p></section>' +
+        heatHtml +
         quoteHtml;
 
       cardsEl.innerHTML = '';
@@ -1724,6 +1797,56 @@
       var animate = !REDUCED_MOTION && idx !== current.idx && sheet.classList.contains('open');
       current.idx = idx;
       renderFocus(animate);
+    }
+
+    function parseShuValue(raw) {
+      if (!raw || typeof raw !== 'string') return 0;
+      var nums = raw.replace(/\./g, '').match(/\d+/g);
+      if (!nums || !nums.length) return 0;
+      if (nums.length >= 2) {
+        return Math.round((parseInt(nums[0], 10) + parseInt(nums[1], 10)) / 2);
+      }
+      return parseInt(nums[0], 10);
+    }
+
+    function heatMeta(raw) {
+      var val = parseShuValue(raw);
+      if (!val) return null;
+      // Logarithmische Skala von 400 SHU bis 300.000 SHU
+      var minLog = Math.log10(400);
+      var maxLog = Math.log10(300000);
+      var pct = ((Math.log10(Math.max(400, Math.min(300000, val))) - minLog) / (maxLog - minLog)) * 100;
+      pct = Math.max(4, Math.min(96, Math.round(pct)));
+      if (val <= 1000) {
+        return { lvl: 1, label: 'Mild', pct: pct, dose: 'Großzügig drüber – entspannt wie Dip oder Ketchup.', cmp: 'milder als Tabasco' };
+      }
+      if (val <= 3000) {
+        return { lvl: 2, label: 'Leicht scharf', pct: pct, dose: '1–2 TL pro Portion – angenehm wärmend.', cmp: 'etwa Tabasco-Niveau' };
+      }
+      if (val <= 15000) {
+        return { lvl: 3, label: 'Mittel', pct: pct, dose: 'Ein paar Spritzer reichen – deutlich prickelnd.', cmp: 'spürbar schärfer als Tabasco' };
+      }
+      if (val <= 60000) {
+        return { lvl: 4, label: 'Scharf', pct: pct, dose: 'Erst tropfenweise rantasten, dann nachlegen.', cmp: 'Cayenne-/Thai-Chili-Liga' };
+      }
+      return { lvl: 5, label: 'Brutal', pct: pct, dose: 'Ein einziger Tropfen – nicht auf leeren Magen!', cmp: 'Habanero-/Reaper-Liga' };
+    }
+
+    function buildHeatCard(raw) {
+      var h = heatMeta(raw);
+      if (!h) return '';
+      return '<section class="block heat-card" aria-label="Schärfe-Skala und Dosierung">' +
+        '<div class="heat-head">' +
+          '<h3>Schärfe &amp; Dosierung</h3>' +
+          '<span class="heat-badge lvl-' + h.lvl + '">' + esc(h.label) + ' · ' + h.lvl + '/5</span>' +
+        '</div>' +
+        '<div class="heat-bar" role="meter" aria-valuemin="1" aria-valuemax="5" aria-valuenow="' + h.lvl + '" aria-label="' + esc(h.label + ' (' + raw + ')') + '">' +
+          '<span class="heat-marker" style="left:' + h.pct + '%"></span>' +
+        '</div>' +
+        '<div class="heat-ticks" aria-hidden="true"><span>Mild</span><span>Mittel</span><span>Scharf</span><span>Brutal</span></div>' +
+        '<p class="heat-dose"><strong>Dosierung:</strong> ' + esc(h.dose) + '</p>' +
+        '<p class="heat-note">' + esc(raw) + ' (' + esc(h.cmp) + ') · SHU = Scoville-Einheit (Tabasco ≈ 2.500 SHU).</p>' +
+      '</section>';
     }
 
     function renderSheet(iso, land, startIdx) {
