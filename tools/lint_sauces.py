@@ -14,7 +14,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "sauces.json"
 
-KEYS = ["iso", "land", "name", "scoville", "herstellung", "verwendung", "bild"]
+KEYS = [
+    "iso",
+    "land",
+    "name",
+    "scoville",
+    "herstellung",
+    "verwendung",
+    "bild",
+    "region",
+    "lat",
+    "lng",
+    "zitat",
+]
+REQUIRED_STR_KEYS = ("iso", "land", "name", "scoville", "herstellung", "verwendung", "region", "zitat")
 
 # Interne/Meta-Formulierungen, die nie auf einer Gästeseite stehen dürfen.
 FORBIDDEN = [
@@ -71,10 +84,16 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
             errors.append(f"{where}: Schlüssel {list(entry.keys())} != {KEYS}")
 
         # Pflichtfelder nicht leer
-        for key in KEYS[:-1]:
+        for key in REQUIRED_STR_KEYS:
             val = entry.get(key)
             if not isinstance(val, str) or not val.strip():
                 errors.append(f"{where}: '{key}' fehlt oder ist leer")
+        lat = entry.get("lat")
+        if isinstance(lat, bool) or not isinstance(lat, (int, float)) or not (-90 <= lat <= 90):
+            errors.append(f"{where}: 'lat' ({lat!r}) muss eine Zahl zwischen -90 und 90 sein")
+        lng = entry.get("lng")
+        if isinstance(lng, bool) or not isinstance(lng, (int, float)) or not (-180 <= lng <= 180):
+            errors.append(f"{where}: 'lng' ({lng!r}) muss eine Zahl zwischen -180 und 180 sein")
         bild = entry.get("bild")
         if bild is not None and (not isinstance(bild, str) or not bild.strip()):
             errors.append(f"{where}: 'bild' muss null oder ein Pfad/URL sein")
