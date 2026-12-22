@@ -47,9 +47,9 @@
   {
     "iso": "JPN",
     "land": "Japan",
-    "name": "Japanische Gewürzmischung",
+    "name": "S&B Nanami Togarashi (japanische Gewürzmischung)",
     "scoville": "ca. 2.000 SHU",
-    "herstellung": "Mischung aus Chiliflocken, Sesam, Orangenschale und weiteren Gewürzen.",
+    "herstellung": "Japanische Gewürzmischung auf Chilibasis (66 % Chili), unter anderem mit japanischem Bergpfeffer.",
     "verwendung": "Als Topping für Nudeln, Reis, Suppen oder Gegrilltes gestreut.",
     "bild": "images/jpn-redcap-small.jpg"
   },
@@ -65,9 +65,9 @@
   {
     "iso": "IDN",
     "land": "Indonesien",
-    "name": "Diamond Sambal Asli (indonesische Sambal-Chilisauce)",
+    "name": "Diamond Sambal Oelek",
     "scoville": "ca. 1.000–5.000 SHU",
-    "herstellung": "Indonesische Chilisauce aus roten Chilischoten, Wasser, Zucker, Salz, Essig und Knoblauch, zu einer glatten, haltbaren Sambal-Paste verarbeitet. Rezeptur und Schärfe können je nach Variante leicht variieren.",
+    "herstellung": "Sambal aus zerstoßenen roten Chilischoten, haltbar abgefüllt. Rezeptur und Schärfe variieren je nach Hersteller.",
     "verwendung": "Als Würzsauce zu Reisgerichten, Nudeln, gebratenem Fleisch oder als Dip zu Snacks.",
     "bild": "images/idn-sambal-diamond.jpg"
   },
@@ -108,13 +108,13 @@
     "bild": "images/mex-cholula-chili-lime.jpg"
   },
   {
-    "iso": "MEX",
-    "land": "Mexiko",
-    "name": "Grüne Jalapeño-Sauce",
+    "iso": "TUR",
+    "land": "Türkei",
+    "name": "Royal Melis Scharfe Jalapeño Sauce",
     "scoville": "ca. 500–2.000 SHU",
     "herstellung": "Grüne Chilis, meist Jalapeño, werden mit Essig, Salz, Knoblauch und Gewürzen fein gemahlen und als fertige Sauce in Flaschen abgefüllt.",
-    "verwendung": "Zum Würzen von Tacos, Nachos, Quesadillas, Eiern oder Fleisch und als milde Tischsauce.",
-    "bild": "images/mex-green-bottle.jpg"
+    "verwendung": "Zum Würzen von Fleisch, Eiern, Wraps und als Tischsauce.",
+    "bild": "images/tur-melis-jalapeno.jpg"
   },
   {
     "iso": "USA",
@@ -146,7 +146,7 @@
   {
     "iso": "USA",
     "land": "Vereinigte Staaten",
-    "name": "Angry Birds Hot Sauce – Black Bird",
+    "name": "Angry Birds Hot Sauce – Ghost Pepper (The Bomb)",
     "scoville": "ca. 1.000–5.000 SHU",
     "herstellung": "Hergestellt aus pürierten Paprika, Essig, Salz und Gewürzen.",
     "verwendung": "Zum Würzen von Eiern, Tacos, Sandwiches oder Suppen.",
@@ -173,9 +173,9 @@
   {
     "iso": "IRN",
     "land": "Iran",
-    "name": "Sahar Jalapeño Pepper Sauce",
+    "name": "Sahar Red Jalapeño Pepper Sauce",
     "scoville": "ca. 3.000 SHU",
-    "herstellung": "Fertigsoße auf Basis grüner Jalapeño-Chilis, mit Essig, Wasser und Salz püriert und abgefüllt.",
+    "herstellung": "Fertigsoße auf Basis roter Jalapeño-Chilis, mit Essig, Wasser und Salz püriert und abgefüllt.",
     "verwendung": "Als scharfe Würzsoße zu Reis-, Fleisch- und Sandwichgerichten oder zum Nachwürzen.",
     "bild": "images/irn-sahar-jalapeno.jpg"
   },
